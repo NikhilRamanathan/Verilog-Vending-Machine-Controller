@@ -1,0 +1,26 @@
+read_verilog -formal rtl/input_conditioner.v
+read_verilog -formal rtl/coin_handler.v
+read_verilog -formal rtl/product_controller.v
+read_verilog -formal rtl/inventory_manager.v
+read_verilog -formal rtl/vending_machine_top.v
+prep -top vending_machine_top
+flatten
+async2sync
+opt
+
+# Coverage properties are defined inline in vending_machine_top.v as:
+#   cover(dispense_valid)
+#   cover(refund_valid)
+#   cover(out_of_stock)
+#   cover(transaction_done && change_amount > 8'd0)
+#
+# Yosys plain-SAT (-prove-asserts) cannot drive $cover cells; witness-based
+# reachability checking requires SymbiYosys (yosys-smtbmc or SBY front-end).
+# This script removes both $assert and $cover cells and runs a satisfiability
+# check to confirm the design is simulatable and the flat netlist compiles.
+# For full cover witnesses, run:   make sby-cover
+chformal -assert -remove
+chformal -cover  -remove
+select vending_machine_top
+stat
+sat -seq 30 -set-at 1 rst 1 -set-at 2 rst 0 -set-at 3 rst 0

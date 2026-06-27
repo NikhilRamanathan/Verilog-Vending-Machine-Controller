@@ -1,0 +1,12 @@
+# running in vending_cover/src/
+read -formal input_conditioner.v
+read -formal coin_handler.v
+read -formal product_controller.v
+read -formal inventory_manager.v
+read -formal vending_machine_top.v
+prep -top vending_machine_top
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

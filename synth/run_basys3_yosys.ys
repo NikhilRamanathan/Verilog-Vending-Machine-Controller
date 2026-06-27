@@ -1,0 +1,11 @@
+read_verilog rtl/input_conditioner.v
+read_verilog rtl/coin_handler.v
+read_verilog rtl/product_controller.v
+read_verilog rtl/inventory_manager.v
+read_verilog rtl/sevenseg_driver.v
+read_verilog rtl/uart_tx.v
+read_verilog rtl/transaction_logger.v
+read_verilog rtl/vending_machine_top.v
+read_verilog rtl/basys3_vending_top.v
+synth_xilinx -family xc7 -top basys3_vending_top -flatten
+stat

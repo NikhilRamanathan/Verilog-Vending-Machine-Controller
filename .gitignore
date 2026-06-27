@@ -1,0 +1,8 @@
+sim/*.vvp
+sim/*.vcd
+waveform.vcd
+vivado_build/
+*.jou
+*.log
+.Xil/
+.DS_Store

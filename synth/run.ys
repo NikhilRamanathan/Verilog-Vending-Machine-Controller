@@ -1,0 +1,7 @@
+read_verilog rtl/input_conditioner.v
+read_verilog rtl/coin_handler.v
+read_verilog rtl/product_controller.v
+read_verilog rtl/inventory_manager.v
+read_verilog rtl/vending_machine_top.v
+synth -top vending_machine_top -flatten
+stat

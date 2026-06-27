@@ -1,0 +1,30 @@
+[tasks]
+prove
+cover
+
+[options]
+# BMC is enough for this project because the FSM is small and the goal is to
+# catch bounded transaction bugs, not to claim unbounded industrial proof.
+prove: mode bmc
+prove: depth 80
+cover: mode cover
+cover: depth 80
+
+[engines]
+# Yices is used here because it is actively available through Homebrew on macOS.
+smtbmc yices
+
+[script]
+read -formal input_conditioner.v
+read -formal coin_handler.v
+read -formal product_controller.v
+read -formal inventory_manager.v
+read -formal vending_machine_top.v
+prep -top vending_machine_top
+
+[files]
+../rtl/input_conditioner.v
+../rtl/coin_handler.v
+../rtl/product_controller.v
+../rtl/inventory_manager.v
+../rtl/vending_machine_top.v

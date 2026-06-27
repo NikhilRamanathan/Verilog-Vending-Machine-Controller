@@ -1,0 +1,1517 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66 (git sha1 7f8fdfd8d7bc08c749a2a969388d3425d4f369d5, clang++ 14.0.3 -fPIC -O3)
+
+-- Executing script file `formal/run_cover.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/input_conditioner.v
+Parsing formal Verilog input from `rtl/input_conditioner.v' to AST representation.
+Generating RTLIL representation for module `\input_conditioner'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/coin_handler.v
+Parsing formal Verilog input from `rtl/coin_handler.v' to AST representation.
+Generating RTLIL representation for module `\coin_handler'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/product_controller.v
+Parsing formal Verilog input from `rtl/product_controller.v' to AST representation.
+Generating RTLIL representation for module `\product_controller'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/inventory_manager.v
+Parsing formal Verilog input from `rtl/inventory_manager.v' to AST representation.
+Generating RTLIL representation for module `\inventory_manager'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/vending_machine_top.v
+Parsing formal Verilog input from `rtl/vending_machine_top.v' to AST representation.
+Generating RTLIL representation for module `\vending_machine_top'.
+Successfully finished Verilog frontend.
+
+6. Executing PREP pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \vending_machine_top
+Used module:     \inventory_manager
+Used module:     \product_controller
+Used module:     \coin_handler
+Used module:     \input_conditioner
+Parameter \MAX_STOCK = 4'0101
+
+6.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\inventory_manager'.
+Parameter \MAX_STOCK = 4'0101
+Generating RTLIL representation for module `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Parameter \PRICE_WATER = 8'00001111
+Parameter \PRICE_JUICE = 8'00011001
+Parameter \PRICE_CHIPS = 8'00100011
+Parameter \PRICE_SODA = 8'00011110
+Parameter \PRICE_CANDY = 8'00101000
+
+6.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\product_controller'.
+Parameter \PRICE_WATER = 8'00001111
+Parameter \PRICE_JUICE = 8'00011001
+Parameter \PRICE_CHIPS = 8'00100011
+Parameter \PRICE_SODA = 8'00011110
+Parameter \PRICE_CANDY = 8'00101000
+Generating RTLIL representation for module `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Parameter \DEBOUNCE_MAX = 8'00000011
+
+6.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\input_conditioner'.
+Parameter \DEBOUNCE_MAX = 8'00000011
+Generating RTLIL representation for module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Parameter \DEBOUNCE_MAX = 8'00000011
+Found cached RTLIL representation for module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Parameter \DEBOUNCE_MAX = 8'00000011
+Found cached RTLIL representation for module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Parameter \DEBOUNCE_MAX = 8'00000011
+Found cached RTLIL representation for module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Parameter \DEBOUNCE_MAX = 8'00000011
+Found cached RTLIL representation for module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+
+6.1.5. Analyzing design hierarchy..
+Top module:  \vending_machine_top
+Used module:     $paramod\inventory_manager\MAX_STOCK=4'0101
+Used module:     $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller
+Used module:     \coin_handler
+Used module:     $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011
+
+6.1.6. Analyzing design hierarchy..
+Top module:  \vending_machine_top
+Used module:     $paramod\inventory_manager\MAX_STOCK=4'0101
+Used module:     $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller
+Used module:     \coin_handler
+Used module:     $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011
+Removing unused module `\inventory_manager'.
+Removing unused module `\product_controller'.
+Removing unused module `\input_conditioner'.
+Removed 3 unused modules.
+Module vending_machine_top directly or indirectly contains formal properties -> setting "keep" attribute.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 12 switch rules as full_case in process $proc$rtl/vending_machine_top.v:368$80 in module vending_machine_top.
+Marked 4 switch rules as full_case in process $proc$rtl/vending_machine_top.v:222$63 in module vending_machine_top.
+Marked 4 switch rules as full_case in process $proc$rtl/vending_machine_top.v:130$55 in module vending_machine_top.
+Marked 3 switch rules as full_case in process $proc$rtl/input_conditioner.v:24$219 in module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+Marked 1 switch rules as full_case in process $proc$rtl/product_controller.v:29$218 in module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+Marked 3 switch rules as full_case in process $proc$rtl/inventory_manager.v:46$206 in module $paramod\inventory_manager\MAX_STOCK=4'0101.
+Marked 1 switch rules as full_case in process $proc$rtl/inventory_manager.v:28$200 in module $paramod\inventory_manager\MAX_STOCK=4'0101.
+Removed a total of 0 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 18 redundant assignments.
+Promoted 23 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst in `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+Found async reset \rst in `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$55'.
+Found async reset \rst in `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$219'.
+Found async reset \rst in `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$206'.
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~52 debug messages>
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+     1/26: $cover$rtl/vending_machine_top.v:510$197_EN
+     2/26: $cover$rtl/vending_machine_top.v:509$196_EN
+     3/26: $cover$rtl/vending_machine_top.v:508$195_EN
+     4/26: $cover$rtl/vending_machine_top.v:507$194_EN
+     5/26: $assert$rtl/vending_machine_top.v:499$192_EN
+     6/26: $assert$rtl/vending_machine_top.v:498$189_EN
+     7/26: $assert$rtl/vending_machine_top.v:497$186_EN
+     8/26: $assert$rtl/vending_machine_top.v:496$183_EN
+     9/26: $assert$rtl/vending_machine_top.v:495$180_EN
+    10/26: $assert$rtl/vending_machine_top.v:491$176_EN
+    11/26: $assert$rtl/vending_machine_top.v:486$171_EN
+    12/26: $assert$rtl/vending_machine_top.v:482$169_EN
+    13/26: $assert$rtl/vending_machine_top.v:475$162_EN
+    14/26: $assert$rtl/vending_machine_top.v:466$158_EN
+    15/26: $assert$rtl/vending_machine_top.v:465$155_EN
+    16/26: $assert$rtl/vending_machine_top.v:464$152_EN
+    17/26: $assert$rtl/vending_machine_top.v:463$149_EN
+    18/26: $assert$rtl/vending_machine_top.v:462$146_EN
+    19/26: $assert$rtl/vending_machine_top.v:461$141_EN
+    20/26: $assert$rtl/vending_machine_top.v:455$138_EN
+    21/26: $assert$rtl/vending_machine_top.v:452$136_EN
+    22/26: $assert$rtl/vending_machine_top.v:451$134_EN
+    23/26: $assert$rtl/vending_machine_top.v:450$132_EN
+    24/26: $assert$rtl/vending_machine_top.v:449$130_EN
+    25/26: $assert$rtl/vending_machine_top.v:448$128_EN
+    26/26: $assert$rtl/vending_machine_top.v:447$126_EN
+Creating decoders for process `\vending_machine_top.$proc$rtl/vending_machine_top.v:368$80'.
+     1/12: $12\next_state[3:0]
+     2/12: $11\next_state[3:0]
+     3/12: $10\next_state[3:0]
+     4/12: $9\next_state[3:0]
+     5/12: $8\next_state[3:0]
+     6/12: $7\next_state[3:0]
+     7/12: $6\next_state[3:0]
+     8/12: $5\next_state[3:0]
+     9/12: $4\next_state[3:0]
+    10/12: $3\next_state[3:0]
+    11/12: $2\next_state[3:0]
+    12/12: $1\next_state[3:0]
+Creating decoders for process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+     1/16: $0\inventory_dispense[0:0]
+     2/16: $0\error[0:0]
+     3/16: $0\out_of_stock[0:0]
+     4/16: $0\insufficient_funds[0:0]
+     5/16: $0\transaction_done[0:0]
+     6/16: $0\refund_valid[0:0]
+     7/16: $0\dispense_valid[0:0]
+     8/16: $0\past_valid[0:0]
+     9/16: $0\state_debug[3:0]
+    10/16: $0\state[3:0]
+    11/16: $0\timeout_counter[31:0]
+    12/16: $0\selected_product[2:0]
+    13/16: $0\selected_price_reg[7:0]
+    14/16: $0\balance[7:0]
+    15/16: $0\dispense_product[2:0]
+    16/16: $0\change_amount[7:0]
+Creating decoders for process `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$55'.
+     1/5: $0\product_debounce_count[7:0]
+     2/5: $0\product_sync1[2:0]
+     3/5: $0\product_sync0[2:0]
+     4/5: $0\product_candidate[2:0]
+     5/5: $0\product_level[2:0]
+Creating decoders for process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$219'.
+     1/6: $0\debounce_count[7:0]
+     2/6: $0\pulse_out[0:0]
+     3/6: $0\prev_level[0:0]
+     4/6: $0\sync_1[0:0]
+     5/6: $0\sync_0[0:0]
+     6/6: $0\level_out[0:0]
+Creating decoders for process `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.$proc$rtl/product_controller.v:29$218'.
+     1/2: $1\product_valid[0:0]
+     2/2: $1\selected_price[7:0]
+Creating decoders for process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$206'.
+     1/5: $0\stock_candy[3:0]
+     2/5: $0\stock_soda[3:0]
+     3/5: $0\stock_chips[3:0]
+     4/5: $0\stock_juice[3:0]
+     5/5: $0\stock_water[3:0]
+Creating decoders for process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:28$200'.
+     1/1: $1\out_of_stock[0:0]
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\vending_machine_top.\next_state' from process `\vending_machine_top.$proc$rtl/vending_machine_top.v:368$80'.
+No latch inferred for signal `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.\selected_price' from process `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.$proc$rtl/product_controller.v:29$218'.
+No latch inferred for signal `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.\product_valid' from process `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.$proc$rtl/product_controller.v:29$218'.
+No latch inferred for signal `$paramod\inventory_manager\MAX_STOCK=4'0101.\out_of_stock' from process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:28$200'.
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:473$36$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$788' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:474$37$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$789' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:475$38$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$790' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:475$39$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$791' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:481$40$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$792' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:481$41$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$793' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:482$42$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$794' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:490$43$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$795' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:491$44$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$796' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:495$45$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$797' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:495$46$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$798' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:496$47$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$799' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:496$48$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$800' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:497$49$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$801' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:497$50$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$802' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:498$51$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$803' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:498$52$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$804' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:499$53$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$805' with positive edge clock.
+Creating register for signal `\vending_machine_top.$past$rtl/vending_machine_top.v:499$54$0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+  created $dff cell `$procdff$806' with positive edge clock.
+Creating register for signal `\vending_machine_top.\out_of_stock' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$809' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\change_amount' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$812' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\dispense_product' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$815' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\dispense_valid' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$818' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\insufficient_funds' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$821' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\refund_valid' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$824' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\transaction_done' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$827' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\error' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$830' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\state_debug' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$833' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\state' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$836' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\balance' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$839' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\selected_price_reg' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$842' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\selected_product' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$845' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\timeout_counter' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$848' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\inventory_dispense' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$851' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\past_valid' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+  created $adff cell `$procdff$854' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\product_sync0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$55'.
+  created $adff cell `$procdff$857' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\product_sync1' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$55'.
+  created $adff cell `$procdff$860' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\product_level' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$55'.
+  created $adff cell `$procdff$863' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\product_candidate' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$55'.
+  created $adff cell `$procdff$866' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\product_debounce_count' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$55'.
+  created $adff cell `$procdff$869' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.\pulse_out' using process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$219'.
+  created $adff cell `$procdff$872' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.\level_out' using process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$219'.
+  created $adff cell `$procdff$875' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.\sync_0' using process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$219'.
+  created $adff cell `$procdff$878' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.\sync_1' using process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$219'.
+  created $adff cell `$procdff$881' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.\prev_level' using process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$219'.
+  created $adff cell `$procdff$884' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.\debounce_count' using process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$219'.
+  created $adff cell `$procdff$887' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\inventory_manager\MAX_STOCK=4'0101.\stock_water' using process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$206'.
+  created $adff cell `$procdff$890' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\inventory_manager\MAX_STOCK=4'0101.\stock_juice' using process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$206'.
+  created $adff cell `$procdff$893' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\inventory_manager\MAX_STOCK=4'0101.\stock_chips' using process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$206'.
+  created $adff cell `$procdff$896' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\inventory_manager\MAX_STOCK=4'0101.\stock_soda' using process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$206'.
+  created $adff cell `$procdff$899' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\inventory_manager\MAX_STOCK=4'0101.\stock_candy' using process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$206'.
+  created $adff cell `$procdff$902' with positive edge clock and positive level reset.
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 16 empty switches in `\vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+Removing empty process `vending_machine_top.$proc$rtl/vending_machine_top.v:444$105'.
+Found and cleaned up 12 empty switches in `\vending_machine_top.$proc$rtl/vending_machine_top.v:368$80'.
+Removing empty process `vending_machine_top.$proc$rtl/vending_machine_top.v:368$80'.
+Found and cleaned up 9 empty switches in `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+Removing empty process `vending_machine_top.$proc$rtl/vending_machine_top.v:222$63'.
+Found and cleaned up 3 empty switches in `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$55'.
+Removing empty process `vending_machine_top.$proc$rtl/vending_machine_top.v:130$55'.
+Found and cleaned up 2 empty switches in `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$219'.
+Removing empty process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$219'.
+Found and cleaned up 1 empty switch in `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.$proc$rtl/product_controller.v:29$218'.
+Removing empty process `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.$proc$rtl/product_controller.v:29$218'.
+Found and cleaned up 8 empty switches in `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$206'.
+Removing empty process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$206'.
+Found and cleaned up 1 empty switch in `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:28$200'.
+Removing empty process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:28$200'.
+Cleaned up 52 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+<suppressed ~76 debug messages>
+Optimizing module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+<suppressed ~6 debug messages>
+Optimizing module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+Optimizing module coin_handler.
+Optimizing module $paramod\inventory_manager\MAX_STOCK=4'0101.
+<suppressed ~15 debug messages>
+
+6.3. Executing FUTURE pass.
+
+6.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+Optimizing module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+Optimizing module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+Optimizing module coin_handler.
+Optimizing module $paramod\inventory_manager\MAX_STOCK=4'0101.
+
+6.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Finding unused cells or wires in module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011..
+Finding unused cells or wires in module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller..
+Finding unused cells or wires in module \coin_handler..
+Finding unused cells or wires in module $paramod\inventory_manager\MAX_STOCK=4'0101..
+Removed 1 unused cells and 262 unused wires.
+<suppressed ~6 debug messages>
+
+6.6. Executing CHECK pass (checking for obvious problems).
+Checking module vending_machine_top...
+Checking module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011...
+Checking module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller...
+Checking module coin_handler...
+Checking module $paramod\inventory_manager\MAX_STOCK=4'0101...
+Found and reported 0 problems.
+
+6.7. Executing OPT pass (performing simple optimizations).
+
+6.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+Optimizing module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+Optimizing module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+Optimizing module coin_handler.
+Optimizing module $paramod\inventory_manager\MAX_STOCK=4'0101.
+
+6.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 346 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 297 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 295 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 294 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+<suppressed ~156 debug messages>
+Finding identical cells in module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Computing hashes of 15 cells of `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Finding duplicate cells in `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Finding identical cells in module `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Computing hashes of 12 cells of `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Finding duplicate cells in `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Computing hashes of 7 cells of `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Finding duplicate cells in `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `\coin_handler'.
+Computing hashes of 10 cells of `\coin_handler'.
+Finding duplicate cells in `\coin_handler'.
+Finding identical cells in module `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Computing hashes of 52 cells of `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Finding duplicate cells in `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Computing hashes of 47 cells of `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Finding duplicate cells in `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+<suppressed ~15 debug messages>
+Removed a total of 62 cells.
+
+6.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$549.
+    dead port 2/2 on $mux $procmux$535.
+    dead port 1/2 on $mux $procmux$533.
+    dead port 2/2 on $mux $procmux$518.
+    dead port 1/2 on $mux $procmux$516.
+    dead port 1/2 on $mux $procmux$513.
+    dead port 2/2 on $mux $procmux$498.
+    dead port 1/2 on $mux $procmux$496.
+    dead port 1/2 on $mux $procmux$493.
+    dead port 1/2 on $mux $procmux$490.
+    dead port 2/2 on $mux $procmux$475.
+    dead port 1/2 on $mux $procmux$473.
+    dead port 1/2 on $mux $procmux$470.
+    dead port 1/2 on $mux $procmux$467.
+    dead port 1/2 on $mux $procmux$464.
+    dead port 2/2 on $mux $procmux$449.
+    dead port 1/2 on $mux $procmux$447.
+    dead port 1/2 on $mux $procmux$444.
+    dead port 1/2 on $mux $procmux$441.
+    dead port 1/2 on $mux $procmux$438.
+    dead port 1/2 on $mux $procmux$435.
+    dead port 2/2 on $mux $procmux$420.
+    dead port 2/2 on $mux $procmux$407.
+    dead port 1/2 on $mux $procmux$405.
+    dead port 2/2 on $mux $procmux$391.
+    dead port 1/2 on $mux $procmux$389.
+    dead port 1/2 on $mux $procmux$386.
+    dead port 2/2 on $mux $procmux$372.
+    dead port 1/2 on $mux $procmux$370.
+    dead port 1/2 on $mux $procmux$367.
+    dead port 1/2 on $mux $procmux$364.
+    dead port 2/2 on $mux $procmux$350.
+    dead port 1/2 on $mux $procmux$348.
+    dead port 1/2 on $mux $procmux$345.
+    dead port 1/2 on $mux $procmux$342.
+    dead port 1/2 on $mux $procmux$339.
+Running muxtree optimizer on module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \coin_handler..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\inventory_manager\MAX_STOCK=4'0101..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 36 multiplexer ports.
+<suppressed ~220 debug messages>
+
+6.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+    New ctrl vector for $pmux cell $procmux$642: { $auto$opt_reduce.cc:135:opt_pmux$904 $procmux$648_CMP $procmux$652_CMP }
+    New ctrl vector for $pmux cell $procmux$634: { $auto$opt_reduce.cc:135:opt_pmux$906 $procmux$648_CMP }
+    New ctrl vector for $pmux cell $procmux$626: { $auto$opt_reduce.cc:135:opt_pmux$908 $procmux$648_CMP }
+    New ctrl vector for $pmux cell $procmux$590: $auto$opt_reduce.cc:135:opt_pmux$910
+  Optimizing cells in module \vending_machine_top.
+  Optimizing cells in module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+  Optimizing cells in module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+    New ctrl vector for $pmux cell $procmux$708: $auto$opt_reduce.cc:135:opt_pmux$912
+  Optimizing cells in module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+  Optimizing cells in module \coin_handler.
+  Optimizing cells in module $paramod\inventory_manager\MAX_STOCK=4'0101.
+Performed a total of 5 changes.
+
+6.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 262 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 247 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+<suppressed ~45 debug messages>
+Finding identical cells in module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Computing hashes of 15 cells of `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Finding duplicate cells in `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Finding identical cells in module `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Computing hashes of 8 cells of `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Finding duplicate cells in `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Finding identical cells in module `\coin_handler'.
+Computing hashes of 10 cells of `\coin_handler'.
+Finding duplicate cells in `\coin_handler'.
+Finding identical cells in module `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Computing hashes of 47 cells of `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Finding duplicate cells in `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Removed a total of 15 cells.
+
+6.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Finding unused cells or wires in module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011..
+Finding unused cells or wires in module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller..
+Finding unused cells or wires in module \coin_handler..
+Finding unused cells or wires in module $paramod\inventory_manager\MAX_STOCK=4'0101..
+Removed 0 unused cells and 113 unused wires.
+<suppressed ~3 debug messages>
+
+6.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+Optimizing module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+Optimizing module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+Optimizing module coin_handler.
+Optimizing module $paramod\inventory_manager\MAX_STOCK=4'0101.
+
+6.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \coin_handler..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\inventory_manager\MAX_STOCK=4'0101..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~162 debug messages>
+
+6.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+    New ctrl vector for $pmux cell $procmux$642: { $auto$opt_reduce.cc:135:opt_pmux$914 $auto$opt_reduce.cc:135:opt_pmux$904 }
+  Optimizing cells in module \vending_machine_top.
+  Optimizing cells in module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+  Optimizing cells in module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+  Optimizing cells in module \coin_handler.
+  Optimizing cells in module $paramod\inventory_manager\MAX_STOCK=4'0101.
+Performed a total of 1 changes.
+
+6.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 248 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Finding identical cells in module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Computing hashes of 15 cells of `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Finding duplicate cells in `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Finding identical cells in module `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Computing hashes of 8 cells of `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Finding duplicate cells in `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Finding identical cells in module `\coin_handler'.
+Computing hashes of 10 cells of `\coin_handler'.
+Finding duplicate cells in `\coin_handler'.
+Finding identical cells in module `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Computing hashes of 47 cells of `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Finding duplicate cells in `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Removed a total of 0 cells.
+
+6.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Finding unused cells or wires in module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011..
+Finding unused cells or wires in module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller..
+Finding unused cells or wires in module \coin_handler..
+Finding unused cells or wires in module $paramod\inventory_manager\MAX_STOCK=4'0101..
+
+6.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+Optimizing module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+Optimizing module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+Optimizing module coin_handler.
+Optimizing module $paramod\inventory_manager\MAX_STOCK=4'0101.
+
+6.7.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.7.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \coin_handler..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\inventory_manager\MAX_STOCK=4'0101..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~161 debug messages>
+
+6.7.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+  Optimizing cells in module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+  Optimizing cells in module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+  Optimizing cells in module \coin_handler.
+  Optimizing cells in module $paramod\inventory_manager\MAX_STOCK=4'0101.
+Performed a total of 0 changes.
+
+6.7.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 248 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Finding identical cells in module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Computing hashes of 15 cells of `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Finding duplicate cells in `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Finding identical cells in module `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Computing hashes of 8 cells of `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Finding duplicate cells in `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Finding identical cells in module `\coin_handler'.
+Computing hashes of 10 cells of `\coin_handler'.
+Finding duplicate cells in `\coin_handler'.
+Finding identical cells in module `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Computing hashes of 47 cells of `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Finding duplicate cells in `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Removed a total of 0 cells.
+
+6.7.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Finding unused cells or wires in module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011..
+Finding unused cells or wires in module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller..
+Finding unused cells or wires in module \coin_handler..
+Finding unused cells or wires in module $paramod\inventory_manager\MAX_STOCK=4'0101..
+
+6.7.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+Optimizing module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+Optimizing module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+Optimizing module coin_handler.
+Optimizing module $paramod\inventory_manager\MAX_STOCK=4'0101.
+
+6.7.20. Finished fast OPT passes. (There is nothing left to do.)
+
+6.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 6 bits (of 8) from port B of cell vending_machine_top.$ge$rtl/vending_machine_top.v:147$58 ($ge).
+Removed top 7 bits (of 8) from port B of cell vending_machine_top.$add$rtl/vending_machine_top.v:151$59 ($add).
+Removed top 31 bits (of 32) from port B of cell vending_machine_top.$add$rtl/vending_machine_top.v:294$71 ($add).
+Removed top 3 bits (of 4) from mux cell vending_machine_top.$ternary$rtl/vending_machine_top.v:372$81 ($mux).
+Removed top 1 bits (of 4) from mux cell vending_machine_top.$ternary$rtl/vending_machine_top.v:396$97 ($mux).
+Removed top 25 bits (of 32) from port B of cell vending_machine_top.$ge$rtl/vending_machine_top.v:403$101 ($ge).
+Removed top 1 bits (of 4) from mux cell vending_machine_top.$ternary$rtl/vending_machine_top.v:413$104 ($mux).
+Removed top 1 bits (of 4) from port B of cell vending_machine_top.$le$rtl/vending_machine_top.v:448$129 ($le).
+Removed top 1 bits (of 4) from port B of cell vending_machine_top.$le$rtl/vending_machine_top.v:449$131 ($le).
+Removed top 1 bits (of 4) from port B of cell vending_machine_top.$le$rtl/vending_machine_top.v:450$133 ($le).
+Removed top 1 bits (of 4) from port B of cell vending_machine_top.$le$rtl/vending_machine_top.v:451$135 ($le).
+Removed top 1 bits (of 4) from port B of cell vending_machine_top.$le$rtl/vending_machine_top.v:452$137 ($le).
+Removed top 2 bits (of 3) from port B of cell vending_machine_top.$ge$rtl/vending_machine_top.v:461$142 ($ge).
+Removed top 2 bits (of 3) from port B of cell vending_machine_top.$eq$rtl/vending_machine_top.v:462$145 ($eq).
+Removed top 1 bits (of 3) from port B of cell vending_machine_top.$eq$rtl/vending_machine_top.v:463$148 ($eq).
+Removed top 1 bits (of 3) from port B of cell vending_machine_top.$eq$rtl/vending_machine_top.v:464$151 ($eq).
+Removed top 7 bits (of 8) from port B of cell vending_machine_top.$gt$rtl/vending_machine_top.v:510$198 ($gt).
+Removed top 2 bits (of 4) from port B of cell vending_machine_top.$procmux$578_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vending_machine_top.$procmux$587_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vending_machine_top.$procmux$644_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell vending_machine_top.$procmux$648_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell vending_machine_top.$procmux$652_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vending_machine_top.$procmux$665_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vending_machine_top.$procmux$669_CMP0 ($eq).
+Removed top 1 bits (of 4) from wire vending_machine_top.$ternary$rtl/vending_machine_top.v:413$104_Y.
+Removed top 1 bits (of 4) from wire vending_machine_top.$ternary$rtl/vending_machine_top.v:376$83_Y.
+Removed top 3 bits (of 4) from wire vending_machine_top.$ternary$rtl/vending_machine_top.v:372$81_Y.
+Removed top 6 bits (of 8) from port B of cell $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$ge$rtl/input_conditioner.v:43$223 ($ge).
+Removed top 7 bits (of 8) from port B of cell $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$add$rtl/input_conditioner.v:48$224 ($add).
+Removed top 2 bits (of 8) from mux cell $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.$procmux$715 ($pmux).
+Removed top 1 bits (of 3) from port B of cell $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.$procmux$718_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.$procmux$719_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.$procmux$720_CMP0 ($eq).
+Removed top 3 bits (of 8) from mux cell coin_handler.$ternary$rtl/coin_handler.v:25$14 ($mux).
+Removed top 3 bits (of 8) from mux cell coin_handler.$ternary$rtl/coin_handler.v:24$15 ($mux).
+Removed top 3 bits (of 8) from mux cell coin_handler.$ternary$rtl/coin_handler.v:23$16 ($mux).
+Removed top 3 bits (of 8) from wire coin_handler.$ternary$rtl/coin_handler.v:24$15_Y.
+Removed top 3 bits (of 8) from wire coin_handler.$ternary$rtl/coin_handler.v:25$14_Y.
+Removed top 3 bits (of 4) from port B of cell $paramod\inventory_manager\MAX_STOCK=4'0101.$sub$rtl/inventory_manager.v:66$209 ($sub).
+Removed top 3 bits (of 4) from port B of cell $paramod\inventory_manager\MAX_STOCK=4'0101.$sub$rtl/inventory_manager.v:70$211 ($sub).
+Removed top 3 bits (of 4) from port B of cell $paramod\inventory_manager\MAX_STOCK=4'0101.$sub$rtl/inventory_manager.v:74$213 ($sub).
+Removed top 3 bits (of 4) from port B of cell $paramod\inventory_manager\MAX_STOCK=4'0101.$sub$rtl/inventory_manager.v:78$215 ($sub).
+Removed top 3 bits (of 4) from port B of cell $paramod\inventory_manager\MAX_STOCK=4'0101.$sub$rtl/inventory_manager.v:82$217 ($sub).
+Removed top 1 bits (of 3) from port B of cell $paramod\inventory_manager\MAX_STOCK=4'0101.$procmux$785_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod\inventory_manager\MAX_STOCK=4'0101.$procmux$786_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell $paramod\inventory_manager\MAX_STOCK=4'0101.$procmux$787_CMP0 ($eq).
+
+6.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Finding unused cells or wires in module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011..
+Finding unused cells or wires in module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller..
+Finding unused cells or wires in module \coin_handler..
+Finding unused cells or wires in module $paramod\inventory_manager\MAX_STOCK=4'0101..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~2 debug messages>
+
+6.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.11. Executing OPT pass (performing simple optimizations).
+
+6.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+Optimizing module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+Optimizing module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+Optimizing module coin_handler.
+Optimizing module $paramod\inventory_manager\MAX_STOCK=4'0101.
+
+6.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 248 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Finding identical cells in module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Computing hashes of 15 cells of `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Finding duplicate cells in `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Finding identical cells in module `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Computing hashes of 8 cells of `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Finding duplicate cells in `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Finding identical cells in module `\coin_handler'.
+Computing hashes of 10 cells of `\coin_handler'.
+Finding duplicate cells in `\coin_handler'.
+Finding identical cells in module `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Computing hashes of 47 cells of `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Finding duplicate cells in `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Removed a total of 0 cells.
+
+6.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Finding unused cells or wires in module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011..
+Finding unused cells or wires in module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller..
+Finding unused cells or wires in module \coin_handler..
+Finding unused cells or wires in module $paramod\inventory_manager\MAX_STOCK=4'0101..
+
+6.11.4. Finished fast OPT passes.
+
+6.12. Executing SORT pass.
+
+6.13. Printing statistics.
+
+=== $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        9 wires
+       18 wire bits
+        3 public wires
+       12 public wire bits
+        3 ports
+       12 port bits
+        8 cells
+        5   $eq
+        1   $mux
+        1   $pmux
+        1   $reduce_or
+
+=== $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       18 wires
+       46 wire bits
+        9 public wires
+       16 public wire bits
+        5 ports
+        5 port bits
+       15 cells
+        1   $add
+        6   $adff
+        1   $and
+        1   $eq
+        1   $ge
+        4   $mux
+        1   $not
+
+=== $paramod\inventory_manager\MAX_STOCK=4'0101 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       53 wires
+      145 wire bits
+       12 public wires
+       29 public wire bits
+       12 ports
+       29 port bits
+       47 cells
+        5   $adff
+        5   $eq
+        1   $logic_and
+        5   $logic_not
+       20   $mux
+        1   $pmux
+        5   $reduce_bool
+        5   $sub
+
+=== coin_handler ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       13 wires
+       34 wire bits
+        6 public wires
+       13 public wire bits
+        6 ports
+       13 port bits
+       10 cells
+        3   $and
+        3   $mux
+        4   $or
+
+=== vending_machine_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      246 wires
+      751 wire bits
+       55 public wires
+      175 public wire bits
+       24 ports
+       60 port bits
+      240 cells
+        3   $add
+       21   $adff
+       26   $check
+       19   $dff
+       15   $eq
+        3   $ge
+        3   $gt
+        7   $le
+       18   $logic_and
+       13   $logic_not
+        1   $logic_or
+        6   $lt
+       79   $mux
+        1   $ne
+        7   $pmux
+       12   $reduce_bool
+        4   $reduce_or
+        2   $sub
+        8 submodules
+        1   $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller
+        5   $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011
+        1   $paramod\inventory_manager\MAX_STOCK=4'0101
+        1   coin_handler
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      380 vending_machine_top
+        8 $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller
+       15 $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011
+       47 $paramod\inventory_manager\MAX_STOCK=4'0101
+       10 coin_handler
+
+        +----------Count including submodules.
+        | 
+      411 wires
+     1178 wire bits
+      121 public wires
+      309 public wire bits
+       70 ports
+      139 port bits
+        - memories
+        - memory bits
+        - processes
+      380 cells
+        8   $add
+       56   $adff
+        8   $and
+       26   $check
+       19   $dff
+       30   $eq
+        8   $ge
+        3   $gt
+        7   $le
+       19   $logic_and
+       18   $logic_not
+        1   $logic_or
+        6   $lt
+      123   $mux
+        1   $ne
+        5   $not
+        4   $or
+        9   $pmux
+       17   $reduce_bool
+        5   $reduce_or
+        7   $sub
+        8 submodules
+        1   $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller
+        5   $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011
+        1   $paramod\inventory_manager\MAX_STOCK=4'0101
+        1   coin_handler
+
+6.14. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller...
+Checking module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011...
+Checking module $paramod\inventory_manager\MAX_STOCK=4'0101...
+Checking module coin_handler...
+Checking module vending_machine_top...
+Found and reported 0 problems.
+
+7. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+Deleting now unused module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+Deleting now unused module $paramod\inventory_manager\MAX_STOCK=4'0101.
+Deleting now unused module coin_handler.
+<suppressed ~8 debug messages>
+
+8. Executing ASYNC2SYNC pass.
+Replacing vending_machine_top.$flatten\inv.$procdff$902 ($adff): ARST=\inv.rst, D=$flatten\inv.$0\stock_candy[3:0], Q=\inv.stock_candy
+Replacing vending_machine_top.$flatten\inv.$procdff$899 ($adff): ARST=\inv.rst, D=$flatten\inv.$0\stock_soda[3:0], Q=\inv.stock_soda
+Replacing vending_machine_top.$flatten\inv.$procdff$896 ($adff): ARST=\inv.rst, D=$flatten\inv.$0\stock_chips[3:0], Q=\inv.stock_chips
+Replacing vending_machine_top.$flatten\inv.$procdff$893 ($adff): ARST=\inv.rst, D=$flatten\inv.$0\stock_juice[3:0], Q=\inv.stock_juice
+Replacing vending_machine_top.$flatten\inv.$procdff$890 ($adff): ARST=\inv.rst, D=$flatten\inv.$0\stock_water[3:0], Q=\inv.stock_water
+Replacing vending_machine_top.$flatten\sync_cancel.$procdff$887 ($adff): ARST=\sync_cancel.rst, D=$flatten\sync_cancel.$0\debounce_count[7:0], Q=\sync_cancel.debounce_count
+Replacing vending_machine_top.$flatten\sync_cancel.$procdff$884 ($adff): ARST=\sync_cancel.rst, D=\sync_cancel.level_out, Q=\sync_cancel.prev_level
+Replacing vending_machine_top.$flatten\sync_cancel.$procdff$881 ($adff): ARST=\sync_cancel.rst, D=\sync_cancel.sync_0, Q=\sync_cancel.sync_1
+Replacing vending_machine_top.$flatten\sync_cancel.$procdff$878 ($adff): ARST=\sync_cancel.rst, D=\sync_cancel.async_in, Q=\sync_cancel.sync_0
+Replacing vending_machine_top.$flatten\sync_cancel.$procdff$875 ($adff): ARST=\sync_cancel.rst, D=$flatten\sync_cancel.$0\level_out[0:0], Q=\sync_cancel.level_out
+Replacing vending_machine_top.$flatten\sync_cancel.$procdff$872 ($adff): ARST=\sync_cancel.rst, D=$flatten\sync_cancel.$0\pulse_out[0:0], Q=\sync_cancel.pulse_out
+Replacing vending_machine_top.$flatten\sync_coin10.$procdff$887 ($adff): ARST=\sync_coin10.rst, D=$flatten\sync_coin10.$0\debounce_count[7:0], Q=\sync_coin10.debounce_count
+Replacing vending_machine_top.$flatten\sync_coin10.$procdff$884 ($adff): ARST=\sync_coin10.rst, D=\sync_coin10.level_out, Q=\sync_coin10.prev_level
+Replacing vending_machine_top.$flatten\sync_coin10.$procdff$881 ($adff): ARST=\sync_coin10.rst, D=\sync_coin10.sync_0, Q=\sync_coin10.sync_1
+Replacing vending_machine_top.$flatten\sync_coin10.$procdff$878 ($adff): ARST=\sync_coin10.rst, D=\sync_coin10.async_in, Q=\sync_coin10.sync_0
+Replacing vending_machine_top.$flatten\sync_coin10.$procdff$875 ($adff): ARST=\sync_coin10.rst, D=$flatten\sync_coin10.$0\level_out[0:0], Q=\sync_coin10.level_out
+Replacing vending_machine_top.$flatten\sync_coin10.$procdff$872 ($adff): ARST=\sync_coin10.rst, D=$flatten\sync_coin10.$0\pulse_out[0:0], Q=\sync_coin10.pulse_out
+Replacing vending_machine_top.$flatten\sync_coin20.$procdff$887 ($adff): ARST=\sync_coin20.rst, D=$flatten\sync_coin20.$0\debounce_count[7:0], Q=\sync_coin20.debounce_count
+Replacing vending_machine_top.$flatten\sync_coin20.$procdff$884 ($adff): ARST=\sync_coin20.rst, D=\sync_coin20.level_out, Q=\sync_coin20.prev_level
+Replacing vending_machine_top.$flatten\sync_coin20.$procdff$881 ($adff): ARST=\sync_coin20.rst, D=\sync_coin20.sync_0, Q=\sync_coin20.sync_1
+Replacing vending_machine_top.$flatten\sync_coin20.$procdff$878 ($adff): ARST=\sync_coin20.rst, D=\sync_coin20.async_in, Q=\sync_coin20.sync_0
+Replacing vending_machine_top.$flatten\sync_coin20.$procdff$875 ($adff): ARST=\sync_coin20.rst, D=$flatten\sync_coin20.$0\level_out[0:0], Q=\sync_coin20.level_out
+Replacing vending_machine_top.$flatten\sync_coin20.$procdff$872 ($adff): ARST=\sync_coin20.rst, D=$flatten\sync_coin20.$0\pulse_out[0:0], Q=\sync_coin20.pulse_out
+Replacing vending_machine_top.$flatten\sync_coin5.$procdff$887 ($adff): ARST=\sync_coin5.rst, D=$flatten\sync_coin5.$0\debounce_count[7:0], Q=\sync_coin5.debounce_count
+Replacing vending_machine_top.$flatten\sync_coin5.$procdff$884 ($adff): ARST=\sync_coin5.rst, D=\sync_coin5.level_out, Q=\sync_coin5.prev_level
+Replacing vending_machine_top.$flatten\sync_coin5.$procdff$881 ($adff): ARST=\sync_coin5.rst, D=\sync_coin5.sync_0, Q=\sync_coin5.sync_1
+Replacing vending_machine_top.$flatten\sync_coin5.$procdff$878 ($adff): ARST=\sync_coin5.rst, D=\sync_coin5.async_in, Q=\sync_coin5.sync_0
+Replacing vending_machine_top.$flatten\sync_coin5.$procdff$875 ($adff): ARST=\sync_coin5.rst, D=$flatten\sync_coin5.$0\level_out[0:0], Q=\sync_coin5.level_out
+Replacing vending_machine_top.$flatten\sync_coin5.$procdff$872 ($adff): ARST=\sync_coin5.rst, D=$flatten\sync_coin5.$0\pulse_out[0:0], Q=\sync_coin5.pulse_out
+Replacing vending_machine_top.$flatten\sync_refill.$procdff$887 ($adff): ARST=\sync_refill.rst, D=$flatten\sync_refill.$0\debounce_count[7:0], Q=\sync_refill.debounce_count
+Replacing vending_machine_top.$flatten\sync_refill.$procdff$884 ($adff): ARST=\sync_refill.rst, D=\sync_refill.level_out, Q=\sync_refill.prev_level
+Replacing vending_machine_top.$flatten\sync_refill.$procdff$881 ($adff): ARST=\sync_refill.rst, D=\sync_refill.sync_0, Q=\sync_refill.sync_1
+Replacing vending_machine_top.$flatten\sync_refill.$procdff$878 ($adff): ARST=\sync_refill.rst, D=\sync_refill.async_in, Q=\sync_refill.sync_0
+Replacing vending_machine_top.$flatten\sync_refill.$procdff$875 ($adff): ARST=\sync_refill.rst, D=$flatten\sync_refill.$0\level_out[0:0], Q=\sync_refill.level_out
+Replacing vending_machine_top.$flatten\sync_refill.$procdff$872 ($adff): ARST=\sync_refill.rst, D=$flatten\sync_refill.$0\pulse_out[0:0], Q=\sync_refill.pulse_out
+Replacing vending_machine_top.$procdff$809 ($adff): ARST=\rst, D=$0\out_of_stock[0:0], Q=\out_of_stock
+Replacing vending_machine_top.$procdff$812 ($adff): ARST=\rst, D=$0\change_amount[7:0], Q=\change_amount
+Replacing vending_machine_top.$procdff$815 ($adff): ARST=\rst, D=$0\dispense_product[2:0], Q=\dispense_product
+Replacing vending_machine_top.$procdff$818 ($adff): ARST=\rst, D=$0\dispense_valid[0:0], Q=\dispense_valid
+Replacing vending_machine_top.$procdff$821 ($adff): ARST=\rst, D=$0\insufficient_funds[0:0], Q=\insufficient_funds
+Replacing vending_machine_top.$procdff$824 ($adff): ARST=\rst, D=$0\refund_valid[0:0], Q=\refund_valid
+Replacing vending_machine_top.$procdff$827 ($adff): ARST=\rst, D=$0\transaction_done[0:0], Q=\transaction_done
+Replacing vending_machine_top.$procdff$830 ($adff): ARST=\rst, D=$0\error[0:0], Q=\error
+Replacing vending_machine_top.$procdff$833 ($adff): ARST=\rst, D=\state, Q=\state_debug
+Replacing vending_machine_top.$procdff$836 ($adff): ARST=\rst, D=\next_state, Q=\state
+Replacing vending_machine_top.$procdff$839 ($adff): ARST=\rst, D=$0\balance[7:0], Q=\balance
+Replacing vending_machine_top.$procdff$842 ($adff): ARST=\rst, D=$0\selected_price_reg[7:0], Q=\selected_price_reg
+Replacing vending_machine_top.$procdff$845 ($adff): ARST=\rst, D=$0\selected_product[2:0], Q=\selected_product
+Replacing vending_machine_top.$procdff$848 ($adff): ARST=\rst, D=$0\timeout_counter[31:0], Q=\timeout_counter
+Replacing vending_machine_top.$procdff$851 ($adff): ARST=\rst, D=$0\dispense_valid[0:0], Q=\inventory_dispense
+Replacing vending_machine_top.$procdff$854 ($adff): ARST=\rst, D=1'1, Q=\past_valid
+Replacing vending_machine_top.$procdff$857 ($adff): ARST=\rst, D=\product_select, Q=\product_sync0
+Replacing vending_machine_top.$procdff$860 ($adff): ARST=\rst, D=\product_sync0, Q=\product_sync1
+Replacing vending_machine_top.$procdff$863 ($adff): ARST=\rst, D=$0\product_level[2:0], Q=\product_level
+Replacing vending_machine_top.$procdff$866 ($adff): ARST=\rst, D=$0\product_candidate[2:0], Q=\product_candidate
+Replacing vending_machine_top.$procdff$869 ($adff): ARST=\rst, D=$0\product_debounce_count[7:0], Q=\product_debounce_count
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 570 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 520 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 517 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 516 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+<suppressed ~162 debug messages>
+Removed a total of 54 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~296 debug messages>
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 516 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 515 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$869 ($sdff) from module vending_machine_top (D = $add$rtl/vending_machine_top.v:151$59_Y, Q = $auto$async2sync.cc:253:execute$1194, rval = 8'00000000).
+Adding SRST signal on $procdff$860 ($sdff) from module vending_machine_top (D = $auto$async2sync.cc:253:execute$1186, Q = $auto$async2sync.cc:253:execute$1188, rval = 3'000).
+Adding SRST signal on $flatten\inv.$procdff$902 ($sdff) from module vending_machine_top (D = $flatten\inv.$procmux$726_Y, Q = $auto$async2sync.cc:253:execute$928, rval = 4'0101).
+Adding SRST signal on $flatten\inv.$procdff$899 ($sdff) from module vending_machine_top (D = $flatten\inv.$procmux$737_Y, Q = $auto$async2sync.cc:253:execute$930, rval = 4'0101).
+Adding SRST signal on $flatten\inv.$procdff$896 ($sdff) from module vending_machine_top (D = $flatten\inv.$procmux$749_Y, Q = $auto$async2sync.cc:253:execute$932, rval = 4'0101).
+Adding SRST signal on $flatten\inv.$procdff$893 ($sdff) from module vending_machine_top (D = $flatten\inv.$procmux$762_Y, Q = $auto$async2sync.cc:253:execute$934, rval = 4'0101).
+Adding SRST signal on $flatten\inv.$procdff$890 ($sdff) from module vending_machine_top (D = $flatten\inv.$procmux$776_Y, Q = $auto$async2sync.cc:253:execute$936, rval = 4'0101).
+Adding SRST signal on $flatten\sync_cancel.$procdff$887 ($sdff) from module vending_machine_top (D = $flatten\sync_cancel.$add$rtl/input_conditioner.v:48$224_Y, Q = $auto$async2sync.cc:253:execute$938, rval = 8'00000000).
+Adding SRST signal on $flatten\sync_cancel.$procdff$881 ($sdff) from module vending_machine_top (D = $auto$async2sync.cc:253:execute$944, Q = $auto$async2sync.cc:253:execute$942, rval = 1'0).
+Adding SRST signal on $flatten\sync_coin10.$procdff$887 ($sdff) from module vending_machine_top (D = $flatten\sync_coin10.$add$rtl/input_conditioner.v:48$224_Y, Q = $auto$async2sync.cc:253:execute$950, rval = 8'00000000).
+Adding SRST signal on $flatten\sync_coin10.$procdff$881 ($sdff) from module vending_machine_top (D = $auto$async2sync.cc:253:execute$956, Q = $auto$async2sync.cc:253:execute$954, rval = 1'0).
+Adding SRST signal on $flatten\sync_coin20.$procdff$887 ($sdff) from module vending_machine_top (D = $flatten\sync_coin20.$add$rtl/input_conditioner.v:48$224_Y, Q = $auto$async2sync.cc:253:execute$962, rval = 8'00000000).
+Adding SRST signal on $flatten\sync_coin20.$procdff$881 ($sdff) from module vending_machine_top (D = $auto$async2sync.cc:253:execute$968, Q = $auto$async2sync.cc:253:execute$966, rval = 1'0).
+Adding SRST signal on $flatten\sync_coin5.$procdff$887 ($sdff) from module vending_machine_top (D = $flatten\sync_coin5.$add$rtl/input_conditioner.v:48$224_Y, Q = $auto$async2sync.cc:253:execute$974, rval = 8'00000000).
+Adding SRST signal on $flatten\sync_coin5.$procdff$881 ($sdff) from module vending_machine_top (D = $auto$async2sync.cc:253:execute$980, Q = $auto$async2sync.cc:253:execute$978, rval = 1'0).
+Adding SRST signal on $flatten\sync_refill.$procdff$887 ($sdff) from module vending_machine_top (D = $flatten\sync_refill.$add$rtl/input_conditioner.v:48$224_Y, Q = $auto$async2sync.cc:253:execute$986, rval = 8'00000000).
+Adding SRST signal on $flatten\sync_refill.$procdff$881 ($sdff) from module vending_machine_top (D = $auto$async2sync.cc:253:execute$992, Q = $auto$async2sync.cc:253:execute$990, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1042 ($dff) from module vending_machine_top (D = $procmux$309_Y, Q = $auto$async2sync.cc:107:execute$1040, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1048 ($dff) from module vending_machine_top (D = $procmux$303_Y, Q = $auto$async2sync.cc:107:execute$1046, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1054 ($dff) from module vending_machine_top (D = $procmux$297_Y, Q = $auto$async2sync.cc:107:execute$1052, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1060 ($dff) from module vending_machine_top (D = $procmux$291_Y, Q = $auto$async2sync.cc:107:execute$1058, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1066 ($dff) from module vending_machine_top (D = $procmux$285_Y, Q = $auto$async2sync.cc:107:execute$1064, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1072 ($dff) from module vending_machine_top (D = $procmux$279_Y, Q = $auto$async2sync.cc:107:execute$1070, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1078 ($dff) from module vending_machine_top (D = $procmux$273_Y, Q = $auto$async2sync.cc:107:execute$1076, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1084 ($dff) from module vending_machine_top (D = $procmux$269_Y, Q = $auto$async2sync.cc:107:execute$1082, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1096 ($dff) from module vending_machine_top (D = $procmux$263_Y, Q = $auto$async2sync.cc:107:execute$1094, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1102 ($dff) from module vending_machine_top (D = $procmux$257_Y, Q = $auto$async2sync.cc:107:execute$1100, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1108 ($dff) from module vending_machine_top (D = $procmux$251_Y, Q = $auto$async2sync.cc:107:execute$1106, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1114 ($dff) from module vending_machine_top (D = $procmux$245_Y, Q = $auto$async2sync.cc:107:execute$1112, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1120 ($dff) from module vending_machine_top (D = $procmux$239_Y, Q = $auto$async2sync.cc:107:execute$1118, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1126 ($dff) from module vending_machine_top (D = $procmux$233_Y, Q = $auto$async2sync.cc:107:execute$1124, rval = 1'0).
+Adding SRST signal on $procdff$809 ($sdff) from module vending_machine_top (D = $procmux$575_Y, Q = $auto$async2sync.cc:253:execute$1154, rval = 1'0).
+Adding SRST signal on $procdff$821 ($sdff) from module vending_machine_top (D = $procmux$584_Y, Q = $auto$async2sync.cc:253:execute$1162, rval = 1'0).
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Removed 99 unused cells and 154 unused wires.
+<suppressed ~106 debug messages>
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~231 debug messages>
+
+9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+Performed a total of 0 changes.
+
+9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 452 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 439 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 430 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+<suppressed ~66 debug messages>
+Removed a total of 22 cells.
+
+9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Removed 0 unused cells and 22 unused wires.
+<suppressed ~1 debug messages>
+
+9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~231 debug messages>
+
+9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+Performed a total of 0 changes.
+
+9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 430 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Removed a total of 0 cells.
+
+9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+
+9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+9.23. Finished fast OPT passes. (There is nothing left to do.)
+
+10. Printing statistics.
+
+=== vending_machine_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      454 wires
+     1218 wire bits
+      115 public wires
+      301 public wire bits
+       24 ports
+       60 port bits
+      404 cells
+        8   $add
+        8   $and
+       38   $dff
+       30   $eq
+        8   $ge
+        3   $gt
+        7   $le
+       18   $logic_and
+       15   $logic_not
+        1   $logic_or
+        6   $lt
+      127   $mux
+        1   $ne
+        9   $not
+        4   $or
+        9   $pmux
+       12   $reduce_bool
+       16   $reduce_or
+        8   $scopeinfo
+       69   $sdff
+        7   $sub
+
+11. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint for this timestep: \rst = 1'1
+Final constraint equation: \rst = 1'1
+Imported 404 cells to SAT database.
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1128 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1008 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1124 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1002 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1122 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1118 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1116 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1112 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1110 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1106 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1104 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1100 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1098 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1094 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1092 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1086 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1082 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1080 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1076 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1074 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1070 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1068 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1064 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1062 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1058 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1014 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1134 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1020 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1026 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1140 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1032 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1146 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1038 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1040 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1148 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1044 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1046 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1050 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1052 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1152 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1056 = 1'1
+Final init constraint equation: { $auto$async2sync.cc:116:execute$1056 $auto$async2sync.cc:116:execute$1152 $auto$async2sync.cc:107:execute$1052 $auto$async2sync.cc:116:execute$1050 $auto$async2sync.cc:107:execute$1046 $auto$async2sync.cc:116:execute$1044 $auto$async2sync.cc:107:execute$1148 $auto$async2sync.cc:107:execute$1040 $auto$async2sync.cc:116:execute$1038 $auto$async2sync.cc:116:execute$1146 $auto$async2sync.cc:116:execute$1032 $auto$async2sync.cc:116:execute$1140 $auto$async2sync.cc:116:execute$1026 $auto$async2sync.cc:116:execute$1020 $auto$async2sync.cc:116:execute$1134 $auto$async2sync.cc:116:execute$1014 $auto$async2sync.cc:107:execute$1058 $auto$async2sync.cc:116:execute$1062 $auto$async2sync.cc:107:execute$1064 $auto$async2sync.cc:116:execute$1068 $auto$async2sync.cc:107:execute$1070 $auto$async2sync.cc:116:execute$1074 $auto$async2sync.cc:107:execute$1076 $auto$async2sync.cc:116:execute$1080 $auto$async2sync.cc:107:execute$1082 $auto$async2sync.cc:116:execute$1086 $auto$async2sync.cc:116:execute$1092 $auto$async2sync.cc:107:execute$1094 $auto$async2sync.cc:116:execute$1098 $auto$async2sync.cc:107:execute$1100 $auto$async2sync.cc:116:execute$1104 $auto$async2sync.cc:107:execute$1106 $auto$async2sync.cc:116:execute$1110 $auto$async2sync.cc:107:execute$1112 $auto$async2sync.cc:116:execute$1116 $auto$async2sync.cc:107:execute$1118 $auto$async2sync.cc:116:execute$1122 $auto$async2sync.cc:116:execute$1002 $auto$async2sync.cc:107:execute$1124 $auto$async2sync.cc:116:execute$1008 $auto$async2sync.cc:116:execute$1128 } = 41'11010100111111110101010101101010101011011
+
+Setting up time step 2:
+Import set-constraint for this timestep: \rst = 1'0
+Final constraint equation: \rst = 1'0
+Imported 404 cells to SAT database.
+
+Setting up time step 3:
+Import set-constraint for this timestep: \rst = 1'0
+Final constraint equation: \rst = 1'0
+Imported 404 cells to SAT database.
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 7:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 8:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 9:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 10:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 11:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 12:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 13:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 14:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 15:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 16:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 17:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 18:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 19:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 20:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 21:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 22:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 23:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 24:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 25:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 26:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 27:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 28:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 29:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Setting up time step 30:
+Final constraint equation: { } = { }
+Imported 404 cells to SAT database.
+
+Solving problem with 234340 variables and 638472 clauses..
+SAT solving finished - model found:
+
+  Time Signal Name                                           Dec       Hex                                 Bin
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+  init $auto$async2sync.cc:107:execute$1040                    0         0                                   0
+  init $auto$async2sync.cc:107:execute$1046                    0         0                                   0
+  init $auto$async2sync.cc:107:execute$1052                    0         0                                   0
+  init $auto$async2sync.cc:107:execute$1058                    0         0                                   0
+  init $auto$async2sync.cc:107:execute$1064                    0         0                                   0
+  init $auto$async2sync.cc:107:execute$1070                    0         0                                   0
+  init $auto$async2sync.cc:107:execute$1076                    0         0                                   0
+  init $auto$async2sync.cc:107:execute$1082                    0         0                                   0
+  init $auto$async2sync.cc:107:execute$1094                    0         0                                   0
+  init $auto$async2sync.cc:107:execute$1100                    0         0                                   0
+  init $auto$async2sync.cc:107:execute$1106                    0         0                                   0
+  init $auto$async2sync.cc:107:execute$1112                    0         0                                   0
+  init $auto$async2sync.cc:107:execute$1118                    0         0                                   0
+  init $auto$async2sync.cc:107:execute$1124                    0         0                                   0
+  init $auto$async2sync.cc:107:execute$1148                    0         0                                   0
+  init $auto$async2sync.cc:116:execute$1002                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1008                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1014                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1020                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1026                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1032                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1038                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1044                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1050                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1056                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1062                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1068                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1074                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1080                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1086                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1092                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1098                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1104                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1110                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1116                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1122                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1128                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1134                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1140                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1146                    1         1                                   1
+  init $auto$async2sync.cc:116:execute$1152                    1         1                                   1
+  init $auto$async2sync.cc:253:execute$1154                    0         0                                   0
+  init $auto$async2sync.cc:253:execute$1156                    0         0                            00000000
+  init $auto$async2sync.cc:253:execute$1158                    0         0                                 000
+  init $auto$async2sync.cc:253:execute$1160                    0         0                                   0
+  init $auto$async2sync.cc:253:execute$1162                    0         0                                   0
+  init $auto$async2sync.cc:253:execute$1164                    0         0                                   0
+  init $auto$async2sync.cc:253:execute$1166                    0         0                                   0
+  init $auto$async2sync.cc:253:execute$1168                    0         0                                   0
+  init $auto$async2sync.cc:253:execute$1170                    0         0                                0000
+  init $auto$async2sync.cc:253:execute$1172                    0         0                                0000
+  init $auto$async2sync.cc:253:execute$1174                    0         0                            00000000
+  init $auto$async2sync.cc:253:execute$1176                    0         0                            00000000
+  init $auto$async2sync.cc:253:execute$1178                    0         0                                 000
+  init $auto$async2sync.cc:253:execute$1180                    0         0    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$1184                    0         0                                   0
+  init $auto$async2sync.cc:253:execute$1186                    0         0                                 000
+  init $auto$async2sync.cc:253:execute$1188                    0         0                                 000
+  init $auto$async2sync.cc:253:execute$1190                    0         0                                 000
+  init $auto$async2sync.cc:253:execute$1192                    0         0                                 000
+  init $auto$async2sync.cc:253:execute$1194                    0         0                            00000000
+  init $auto$async2sync.cc:253:execute$928                     0         0                                0000
+  init $auto$async2sync.cc:253:execute$930                     0         0                                0000
+  init $auto$async2sync.cc:253:execute$932                     0         0                                0000
+  init $auto$async2sync.cc:253:execute$934                     0         0                                0000
+  init $auto$async2sync.cc:253:execute$936                     0         0                                0000
+  init $auto$async2sync.cc:253:execute$938                     0         0                            00000000
+  init $auto$async2sync.cc:253:execute$940                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$942                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$944                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$946                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$948                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$950                     0         0                            00000000
+  init $auto$async2sync.cc:253:execute$952                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$954                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$956                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$958                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$960                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$962                     0         0                            00000000
+  init $auto$async2sync.cc:253:execute$964                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$966                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$968                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$970                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$972                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$974                     0         0                            00000000
+  init $auto$async2sync.cc:253:execute$976                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$978                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$980                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$982                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$984                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$986                     0         0                            00000000
+  init $auto$async2sync.cc:253:execute$988                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$990                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$992                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$994                     0         0                                   0
+  init $auto$async2sync.cc:253:execute$996                     0         0                                   0
+  init $past$rtl/vending_machine_top.v:473$36$0                0         0                                   0
+  init $past$rtl/vending_machine_top.v:474$37$0                0         0                                   0
+  init $past$rtl/vending_machine_top.v:475$38$0                2         2                                0010
+  init $past$rtl/vending_machine_top.v:475$39$0                4         4                            00000100
+  init $past$rtl/vending_machine_top.v:481$40$0                0         0                                   0
+  init $past$rtl/vending_machine_top.v:491$44$0                0         0                                   0
+  init $past$rtl/vending_machine_top.v:495$45$0                0         0                                0000
+  init $past$rtl/vending_machine_top.v:496$47$0                0         0                                0000
+  init $past$rtl/vending_machine_top.v:497$49$0                0         0                                0000
+  init $past$rtl/vending_machine_top.v:498$51$0                0         0                                0000
+  init $past$rtl/vending_machine_top.v:499$53$0                0         0                                0000
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+     1 \rst                                                    1         1                                   1
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+     2 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+     3 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+     4 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+     5 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+     6 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+     7 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+     8 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+     9 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    10 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    11 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    12 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    13 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    14 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    15 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    16 \rst                                                    1         1                                   1
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    17 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    18 \rst                                                    1         1                                   1
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    19 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    20 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    21 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    22 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    23 \rst                                                    1         1                                   1
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    24 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    25 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    26 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    27 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    28 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    29 \rst                                                    0         0                                   0
+  ---- --------------------------------------------- ----------- --------- -----------------------------------
+    30 \rst                                                    0         0                                   0
+
+End of script. Logfile hash: 92dbf5fd01, time: 0.77s, user: 0.74s, system: 0.03s, MEM: 194.77 MB peak
+Yosys 0.66 (git sha1 7f8fdfd8d7bc08c749a2a969388d3425d4f369d5, clang++ 14.0.3 -fPIC -O3)
+Time spent: 91% 1x sat (0 sec), 1% 9x opt_clean (0 sec), ...

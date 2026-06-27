@@ -1,0 +1,1277 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66 (git sha1 7f8fdfd8d7bc08c749a2a969388d3425d4f369d5, clang++ 14.0.3 -fPIC -O3)
+
+-- Executing script file `synth/run.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/input_conditioner.v
+Parsing Verilog input from `rtl/input_conditioner.v' to AST representation.
+Generating RTLIL representation for module `\input_conditioner'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/coin_handler.v
+Parsing Verilog input from `rtl/coin_handler.v' to AST representation.
+Generating RTLIL representation for module `\coin_handler'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/product_controller.v
+Parsing Verilog input from `rtl/product_controller.v' to AST representation.
+Generating RTLIL representation for module `\product_controller'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/inventory_manager.v
+Parsing Verilog input from `rtl/inventory_manager.v' to AST representation.
+Generating RTLIL representation for module `\inventory_manager'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/vending_machine_top.v
+Parsing Verilog input from `rtl/vending_machine_top.v' to AST representation.
+Generating RTLIL representation for module `\vending_machine_top'.
+Successfully finished Verilog frontend.
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \vending_machine_top
+Used module:     \inventory_manager
+Used module:     \product_controller
+Used module:     \coin_handler
+Used module:     \input_conditioner
+Parameter \MAX_STOCK = 4'0101
+
+6.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\inventory_manager'.
+Parameter \MAX_STOCK = 4'0101
+Generating RTLIL representation for module `$paramod\inventory_manager\MAX_STOCK=4'0101'.
+Parameter \PRICE_WATER = 8'00001111
+Parameter \PRICE_JUICE = 8'00011001
+Parameter \PRICE_CHIPS = 8'00100011
+Parameter \PRICE_SODA = 8'00011110
+Parameter \PRICE_CANDY = 8'00101000
+
+6.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\product_controller'.
+Parameter \PRICE_WATER = 8'00001111
+Parameter \PRICE_JUICE = 8'00011001
+Parameter \PRICE_CHIPS = 8'00100011
+Parameter \PRICE_SODA = 8'00011110
+Parameter \PRICE_CANDY = 8'00101000
+Generating RTLIL representation for module `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller'.
+Parameter \DEBOUNCE_MAX = 8'00000011
+
+6.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\input_conditioner'.
+Parameter \DEBOUNCE_MAX = 8'00000011
+Generating RTLIL representation for module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Parameter \DEBOUNCE_MAX = 8'00000011
+Found cached RTLIL representation for module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Parameter \DEBOUNCE_MAX = 8'00000011
+Found cached RTLIL representation for module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Parameter \DEBOUNCE_MAX = 8'00000011
+Found cached RTLIL representation for module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+Parameter \DEBOUNCE_MAX = 8'00000011
+Found cached RTLIL representation for module `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011'.
+
+6.1.5. Analyzing design hierarchy..
+Top module:  \vending_machine_top
+Used module:     $paramod\inventory_manager\MAX_STOCK=4'0101
+Used module:     $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller
+Used module:     \coin_handler
+Used module:     $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011
+
+6.1.6. Analyzing design hierarchy..
+Top module:  \vending_machine_top
+Used module:     $paramod\inventory_manager\MAX_STOCK=4'0101
+Used module:     $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller
+Used module:     \coin_handler
+Used module:     $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011
+Removing unused module `\inventory_manager'.
+Removing unused module `\product_controller'.
+Removing unused module `\input_conditioner'.
+Removed 3 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 12 switch rules as full_case in process $proc$rtl/vending_machine_top.v:368$61 in module vending_machine_top.
+Marked 4 switch rules as full_case in process $proc$rtl/vending_machine_top.v:222$44 in module vending_machine_top.
+Marked 4 switch rules as full_case in process $proc$rtl/vending_machine_top.v:130$36 in module vending_machine_top.
+Marked 3 switch rules as full_case in process $proc$rtl/input_conditioner.v:24$105 in module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+Marked 1 switch rules as full_case in process $proc$rtl/product_controller.v:29$104 in module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+Marked 3 switch rules as full_case in process $proc$rtl/inventory_manager.v:46$92 in module $paramod\inventory_manager\MAX_STOCK=4'0101.
+Marked 1 switch rules as full_case in process $proc$rtl/inventory_manager.v:28$86 in module $paramod\inventory_manager\MAX_STOCK=4'0101.
+Removed a total of 0 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 17 redundant assignments.
+Promoted 4 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst in `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+Found async reset \rst in `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$36'.
+Found async reset \rst in `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$105'.
+Found async reset \rst in `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$92'.
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~36 debug messages>
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\vending_machine_top.$proc$rtl/vending_machine_top.v:368$61'.
+     1/12: $12\next_state[3:0]
+     2/12: $11\next_state[3:0]
+     3/12: $10\next_state[3:0]
+     4/12: $9\next_state[3:0]
+     5/12: $8\next_state[3:0]
+     6/12: $7\next_state[3:0]
+     7/12: $6\next_state[3:0]
+     8/12: $5\next_state[3:0]
+     9/12: $4\next_state[3:0]
+    10/12: $3\next_state[3:0]
+    11/12: $2\next_state[3:0]
+    12/12: $1\next_state[3:0]
+Creating decoders for process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+     1/15: $0\inventory_dispense[0:0]
+     2/15: $0\error[0:0]
+     3/15: $0\out_of_stock[0:0]
+     4/15: $0\insufficient_funds[0:0]
+     5/15: $0\transaction_done[0:0]
+     6/15: $0\refund_valid[0:0]
+     7/15: $0\dispense_valid[0:0]
+     8/15: $0\state_debug[3:0]
+     9/15: $0\state[3:0]
+    10/15: $0\timeout_counter[31:0]
+    11/15: $0\selected_product[2:0]
+    12/15: $0\selected_price_reg[7:0]
+    13/15: $0\balance[7:0]
+    14/15: $0\dispense_product[2:0]
+    15/15: $0\change_amount[7:0]
+Creating decoders for process `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$36'.
+     1/5: $0\product_debounce_count[7:0]
+     2/5: $0\product_sync1[2:0]
+     3/5: $0\product_sync0[2:0]
+     4/5: $0\product_candidate[2:0]
+     5/5: $0\product_level[2:0]
+Creating decoders for process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$105'.
+     1/6: $0\debounce_count[7:0]
+     2/6: $0\pulse_out[0:0]
+     3/6: $0\prev_level[0:0]
+     4/6: $0\sync_1[0:0]
+     5/6: $0\sync_0[0:0]
+     6/6: $0\level_out[0:0]
+Creating decoders for process `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.$proc$rtl/product_controller.v:29$104'.
+     1/2: $1\product_valid[0:0]
+     2/2: $1\selected_price[7:0]
+Creating decoders for process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$92'.
+     1/5: $0\stock_candy[3:0]
+     2/5: $0\stock_soda[3:0]
+     3/5: $0\stock_chips[3:0]
+     4/5: $0\stock_juice[3:0]
+     5/5: $0\stock_water[3:0]
+Creating decoders for process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:28$86'.
+     1/1: $1\out_of_stock[0:0]
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\vending_machine_top.\next_state' from process `\vending_machine_top.$proc$rtl/vending_machine_top.v:368$61'.
+No latch inferred for signal `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.\selected_price' from process `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.$proc$rtl/product_controller.v:29$104'.
+No latch inferred for signal `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.\product_valid' from process `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.$proc$rtl/product_controller.v:29$104'.
+No latch inferred for signal `$paramod\inventory_manager\MAX_STOCK=4'0101.\out_of_stock' from process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:28$86'.
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\vending_machine_top.\out_of_stock' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$574' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\change_amount' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$577' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\dispense_product' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$580' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\dispense_valid' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$583' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\insufficient_funds' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$586' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\refund_valid' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$589' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\transaction_done' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$592' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\error' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$595' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\state_debug' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$598' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\state' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$601' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\balance' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$604' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\selected_price_reg' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$607' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\selected_product' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$610' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\timeout_counter' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$613' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\inventory_dispense' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+  created $adff cell `$procdff$616' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\product_sync0' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$36'.
+  created $adff cell `$procdff$619' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\product_sync1' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$36'.
+  created $adff cell `$procdff$622' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\product_level' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$36'.
+  created $adff cell `$procdff$625' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\product_candidate' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$36'.
+  created $adff cell `$procdff$628' with positive edge clock and positive level reset.
+Creating register for signal `\vending_machine_top.\product_debounce_count' using process `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$36'.
+  created $adff cell `$procdff$631' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.\pulse_out' using process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$105'.
+  created $adff cell `$procdff$634' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.\level_out' using process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$105'.
+  created $adff cell `$procdff$637' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.\sync_0' using process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$105'.
+  created $adff cell `$procdff$640' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.\sync_1' using process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$105'.
+  created $adff cell `$procdff$643' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.\prev_level' using process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$105'.
+  created $adff cell `$procdff$646' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.\debounce_count' using process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$105'.
+  created $adff cell `$procdff$649' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\inventory_manager\MAX_STOCK=4'0101.\stock_water' using process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$92'.
+  created $adff cell `$procdff$652' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\inventory_manager\MAX_STOCK=4'0101.\stock_juice' using process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$92'.
+  created $adff cell `$procdff$655' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\inventory_manager\MAX_STOCK=4'0101.\stock_chips' using process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$92'.
+  created $adff cell `$procdff$658' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\inventory_manager\MAX_STOCK=4'0101.\stock_soda' using process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$92'.
+  created $adff cell `$procdff$661' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\inventory_manager\MAX_STOCK=4'0101.\stock_candy' using process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$92'.
+  created $adff cell `$procdff$664' with positive edge clock and positive level reset.
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 12 empty switches in `\vending_machine_top.$proc$rtl/vending_machine_top.v:368$61'.
+Removing empty process `vending_machine_top.$proc$rtl/vending_machine_top.v:368$61'.
+Found and cleaned up 9 empty switches in `\vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+Removing empty process `vending_machine_top.$proc$rtl/vending_machine_top.v:222$44'.
+Found and cleaned up 3 empty switches in `\vending_machine_top.$proc$rtl/vending_machine_top.v:130$36'.
+Removing empty process `vending_machine_top.$proc$rtl/vending_machine_top.v:130$36'.
+Found and cleaned up 2 empty switches in `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$105'.
+Removing empty process `$paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.$proc$rtl/input_conditioner.v:24$105'.
+Found and cleaned up 1 empty switch in `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.$proc$rtl/product_controller.v:29$104'.
+Removing empty process `$paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.$proc$rtl/product_controller.v:29$104'.
+Found and cleaned up 8 empty switches in `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$92'.
+Removing empty process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:46$92'.
+Found and cleaned up 1 empty switch in `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:28$86'.
+Removing empty process `$paramod\inventory_manager\MAX_STOCK=4'0101.$proc$rtl/inventory_manager.v:28$86'.
+Cleaned up 36 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+<suppressed ~36 debug messages>
+Optimizing module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+<suppressed ~6 debug messages>
+Optimizing module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+Optimizing module coin_handler.
+Optimizing module $paramod\inventory_manager\MAX_STOCK=4'0101.
+<suppressed ~15 debug messages>
+
+6.3. Executing CHECK pass (checking for obvious problems).
+Checking module vending_machine_top...
+Checking module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011...
+Checking module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller...
+Checking module coin_handler...
+Checking module $paramod\inventory_manager\MAX_STOCK=4'0101...
+Found and reported 0 problems.
+
+6.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\input_conditioner\DEBOUNCE_MAX=8'00000011.
+Deleting now unused module $paramod$1f2c332c368dd7478bff0490be726b2faf6302cc\product_controller.
+Deleting now unused module coin_handler.
+Deleting now unused module $paramod\inventory_manager\MAX_STOCK=4'0101.
+<suppressed ~8 debug messages>
+
+6.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+6.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Removed 0 unused cells and 227 unused wires.
+<suppressed ~1 debug messages>
+
+6.7. Executing CHECK pass (checking for obvious problems).
+Checking module vending_machine_top...
+Found and reported 0 problems.
+
+6.8. Executing OPT pass (performing simple optimizations).
+
+6.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+6.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 350 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 291 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 289 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 288 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+<suppressed ~186 debug messages>
+Removed a total of 62 cells.
+
+6.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$333.
+    dead port 2/2 on $mux $procmux$319.
+    dead port 1/2 on $mux $procmux$317.
+    dead port 2/2 on $mux $procmux$302.
+    dead port 1/2 on $mux $procmux$300.
+    dead port 1/2 on $mux $procmux$297.
+    dead port 2/2 on $mux $procmux$282.
+    dead port 1/2 on $mux $procmux$280.
+    dead port 1/2 on $mux $procmux$277.
+    dead port 1/2 on $mux $procmux$274.
+    dead port 2/2 on $mux $procmux$259.
+    dead port 1/2 on $mux $procmux$257.
+    dead port 1/2 on $mux $procmux$254.
+    dead port 1/2 on $mux $procmux$251.
+    dead port 1/2 on $mux $procmux$248.
+    dead port 2/2 on $mux $procmux$233.
+    dead port 1/2 on $mux $procmux$231.
+    dead port 1/2 on $mux $procmux$228.
+    dead port 1/2 on $mux $procmux$225.
+    dead port 1/2 on $mux $procmux$222.
+    dead port 1/2 on $mux $procmux$219.
+    dead port 2/2 on $mux $procmux$204.
+    dead port 2/2 on $mux $procmux$191.
+    dead port 1/2 on $mux $procmux$189.
+    dead port 2/2 on $mux $procmux$175.
+    dead port 1/2 on $mux $procmux$173.
+    dead port 1/2 on $mux $procmux$170.
+    dead port 2/2 on $mux $procmux$156.
+    dead port 1/2 on $mux $procmux$154.
+    dead port 1/2 on $mux $procmux$151.
+    dead port 1/2 on $mux $procmux$148.
+    dead port 2/2 on $mux $procmux$134.
+    dead port 1/2 on $mux $procmux$132.
+    dead port 1/2 on $mux $procmux$129.
+    dead port 1/2 on $mux $procmux$126.
+    dead port 1/2 on $mux $procmux$123.
+Removed 36 multiplexer ports.
+<suppressed ~166 debug messages>
+
+6.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+    New ctrl vector for $pmux cell $procmux$426: { $auto$opt_reduce.cc:135:opt_pmux$674 $procmux$432_CMP $procmux$436_CMP }
+    New ctrl vector for $pmux cell $procmux$418: { $auto$opt_reduce.cc:135:opt_pmux$676 $procmux$432_CMP }
+    New ctrl vector for $pmux cell $procmux$410: { $auto$opt_reduce.cc:135:opt_pmux$678 $procmux$432_CMP }
+    New ctrl vector for $pmux cell $procmux$374: $auto$opt_reduce.cc:135:opt_pmux$680
+    New ctrl vector for $pmux cell $flatten\products.$procmux$492: $auto$opt_reduce.cc:135:opt_pmux$682
+  Optimizing cells in module \vending_machine_top.
+Performed a total of 5 changes.
+
+6.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 257 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 253 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 252 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+6.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Removed 0 unused cells and 102 unused wires.
+<suppressed ~1 debug messages>
+
+6.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+6.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~130 debug messages>
+
+6.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+    New ctrl vector for $pmux cell $procmux$426: { $auto$opt_reduce.cc:135:opt_pmux$684 $auto$opt_reduce.cc:135:opt_pmux$674 }
+  Optimizing cells in module \vending_machine_top.
+Performed a total of 1 changes.
+
+6.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 253 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Removed a total of 0 cells.
+
+6.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+
+6.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+6.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~129 debug messages>
+
+6.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+Performed a total of 0 changes.
+
+6.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 253 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Removed a total of 0 cells.
+
+6.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+
+6.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+6.8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+6.9. Executing FSM pass (extract and optimize FSM).
+
+6.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking vending_machine_top.selected_price_reg as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking vending_machine_top.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+6.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+
+6.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+6.10. Executing OPT pass (performing simple optimizations).
+
+6.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+6.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 253 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Removed a total of 0 cells.
+
+6.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~129 debug messages>
+
+6.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+Performed a total of 0 changes.
+
+6.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 253 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Removed a total of 0 cells.
+
+6.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\inv.$procdff$661 ($adff) from module vending_machine_top (D = $flatten\inv.$0\stock_soda[3:0], Q = \inv.stock_soda).
+Adding EN signal on $flatten\inv.$procdff$655 ($adff) from module vending_machine_top (D = $flatten\inv.$0\stock_juice[3:0], Q = \inv.stock_juice).
+Adding EN signal on $flatten\inv.$procdff$664 ($adff) from module vending_machine_top (D = $flatten\inv.$0\stock_candy[3:0], Q = \inv.stock_candy).
+Adding EN signal on $flatten\inv.$procdff$652 ($adff) from module vending_machine_top (D = $flatten\inv.$0\stock_water[3:0], Q = \inv.stock_water).
+Adding EN signal on $flatten\inv.$procdff$658 ($adff) from module vending_machine_top (D = $flatten\inv.$0\stock_chips[3:0], Q = \inv.stock_chips).
+Adding EN signal on $flatten\sync_refill.$procdff$637 ($adff) from module vending_machine_top (D = \sync_refill.sync_1, Q = \sync_refill.level_out).
+Adding EN signal on $procdff$625 ($adff) from module vending_machine_top (D = \product_candidate, Q = \product_level).
+Adding EN signal on $procdff$604 ($adff) from module vending_machine_top (D = $0\balance[7:0], Q = \balance).
+Adding EN signal on $procdff$577 ($adff) from module vending_machine_top (D = $0\change_amount[7:0], Q = \change_amount).
+Adding EN signal on $procdff$580 ($adff) from module vending_machine_top (D = $0\dispense_product[2:0], Q = \dispense_product).
+Adding EN signal on $procdff$607 ($adff) from module vending_machine_top (D = $0\selected_price_reg[7:0], Q = \selected_price_reg).
+Adding EN signal on $procdff$610 ($adff) from module vending_machine_top (D = $0\selected_product[2:0], Q = \selected_product).
+Adding EN signal on $procdff$613 ($adff) from module vending_machine_top (D = $0\timeout_counter[31:0], Q = \timeout_counter).
+Adding EN signal on $procdff$628 ($adff) from module vending_machine_top (D = $0\product_candidate[2:0], Q = \product_candidate).
+Adding EN signal on $procdff$601 ($adff) from module vending_machine_top (D = \next_state, Q = \state).
+Adding EN signal on $flatten\sync_coin5.$procdff$637 ($adff) from module vending_machine_top (D = \sync_coin5.sync_1, Q = \sync_coin5.level_out).
+Adding EN signal on $flatten\sync_coin10.$procdff$637 ($adff) from module vending_machine_top (D = \sync_coin10.sync_1, Q = \sync_coin10.level_out).
+Adding EN signal on $flatten\sync_coin20.$procdff$637 ($adff) from module vending_machine_top (D = \sync_coin20.sync_1, Q = \sync_coin20.level_out).
+Adding EN signal on $flatten\sync_cancel.$procdff$637 ($adff) from module vending_machine_top (D = \sync_cancel.sync_1, Q = \sync_cancel.level_out).
+
+6.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Removed 13 unused cells and 13 unused wires.
+<suppressed ~14 debug messages>
+
+6.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+<suppressed ~22 debug messages>
+
+6.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~110 debug messages>
+
+6.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+Performed a total of 0 changes.
+
+6.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 289 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 283 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 282 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+6.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+6.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+6.10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~110 debug messages>
+
+6.10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+Performed a total of 0 changes.
+
+6.10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 282 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Removed a total of 0 cells.
+
+6.10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+
+6.10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+6.10.23. Finished fast OPT passes. (There is nothing left to do.)
+
+6.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell vending_machine_top.$auto$opt_dff.cc:235:make_patterns_logic$746 ($ne).
+Removed top 6 bits (of 8) from port B of cell vending_machine_top.$ge$rtl/vending_machine_top.v:147$39 ($ge).
+Removed top 7 bits (of 8) from port B of cell vending_machine_top.$add$rtl/vending_machine_top.v:151$40 ($add).
+Removed top 31 bits (of 32) from port B of cell vending_machine_top.$add$rtl/vending_machine_top.v:294$52 ($add).
+Removed top 3 bits (of 4) from mux cell vending_machine_top.$ternary$rtl/vending_machine_top.v:372$62 ($mux).
+Removed top 1 bits (of 4) from mux cell vending_machine_top.$ternary$rtl/vending_machine_top.v:396$78 ($mux).
+Removed top 25 bits (of 32) from port B of cell vending_machine_top.$ge$rtl/vending_machine_top.v:403$82 ($ge).
+Removed top 1 bits (of 4) from mux cell vending_machine_top.$ternary$rtl/vending_machine_top.v:413$85 ($mux).
+Removed top 2 bits (of 4) from port B of cell vending_machine_top.$procmux$362_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vending_machine_top.$procmux$371_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vending_machine_top.$procmux$428_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell vending_machine_top.$procmux$432_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell vending_machine_top.$procmux$436_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vending_machine_top.$procmux$449_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vending_machine_top.$procmux$453_CMP0 ($eq).
+Removed top 7 bits (of 8) from port B of cell vending_machine_top.$flatten\sync_coin5.$add$rtl/input_conditioner.v:48$110 ($add).
+Removed top 6 bits (of 8) from port B of cell vending_machine_top.$flatten\sync_coin5.$ge$rtl/input_conditioner.v:43$109 ($ge).
+Removed top 7 bits (of 8) from port B of cell vending_machine_top.$flatten\sync_coin10.$add$rtl/input_conditioner.v:48$110 ($add).
+Removed top 6 bits (of 8) from port B of cell vending_machine_top.$flatten\sync_coin10.$ge$rtl/input_conditioner.v:43$109 ($ge).
+Removed top 7 bits (of 8) from port B of cell vending_machine_top.$flatten\sync_coin20.$add$rtl/input_conditioner.v:48$110 ($add).
+Removed top 6 bits (of 8) from port B of cell vending_machine_top.$flatten\sync_coin20.$ge$rtl/input_conditioner.v:43$109 ($ge).
+Removed top 7 bits (of 8) from port B of cell vending_machine_top.$flatten\sync_cancel.$add$rtl/input_conditioner.v:48$110 ($add).
+Removed top 6 bits (of 8) from port B of cell vending_machine_top.$flatten\sync_cancel.$ge$rtl/input_conditioner.v:43$109 ($ge).
+Removed top 7 bits (of 8) from port B of cell vending_machine_top.$flatten\sync_refill.$add$rtl/input_conditioner.v:48$110 ($add).
+Removed top 6 bits (of 8) from port B of cell vending_machine_top.$flatten\sync_refill.$ge$rtl/input_conditioner.v:43$109 ($ge).
+Removed top 3 bits (of 8) from mux cell vending_machine_top.$flatten\coins.$ternary$rtl/coin_handler.v:25$14 ($mux).
+Removed top 2 bits (of 8) from mux cell vending_machine_top.$flatten\products.$procmux$499 ($pmux).
+Removed top 2 bits (of 3) from port B of cell vending_machine_top.$flatten\products.$procmux$497_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell vending_machine_top.$flatten\products.$procmux$496_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell vending_machine_top.$flatten\products.$procmux$495_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell vending_machine_top.$flatten\inv.$procmux$559_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell vending_machine_top.$flatten\inv.$procmux$545_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell vending_machine_top.$flatten\inv.$procmux$532_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell vending_machine_top.$flatten\inv.$sub$rtl/inventory_manager.v:82$103 ($sub).
+Removed top 3 bits (of 4) from port B of cell vending_machine_top.$flatten\inv.$sub$rtl/inventory_manager.v:78$101 ($sub).
+Removed top 3 bits (of 4) from port B of cell vending_machine_top.$flatten\inv.$sub$rtl/inventory_manager.v:74$99 ($sub).
+Removed top 3 bits (of 4) from port B of cell vending_machine_top.$flatten\inv.$sub$rtl/inventory_manager.v:70$97 ($sub).
+Removed top 3 bits (of 4) from port B of cell vending_machine_top.$flatten\inv.$sub$rtl/inventory_manager.v:66$95 ($sub).
+Removed top 3 bits (of 8) from wire vending_machine_top.$flatten\coins.$ternary$rtl/coin_handler.v:25$14_Y.
+Removed top 1 bits (of 4) from wire vending_machine_top.$ternary$rtl/vending_machine_top.v:413$85_Y.
+Removed top 1 bits (of 4) from wire vending_machine_top.$ternary$rtl/vending_machine_top.v:376$64_Y.
+Removed top 3 bits (of 4) from wire vending_machine_top.$ternary$rtl/vending_machine_top.v:372$62_Y.
+Removed top 2 bits (of 8) from wire vending_machine_top.selected_price.
+
+6.12. Executing PEEPOPT pass (run peephole optimizers).
+
+6.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+6.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module vending_machine_top:
+  creating $macc model for $flatten\sync_coin20.$add$rtl/input_conditioner.v:48$110 ($add).
+  creating $macc model for $flatten\sync_coin10.$add$rtl/input_conditioner.v:48$110 ($add).
+  creating $macc model for $flatten\sync_coin5.$add$rtl/input_conditioner.v:48$110 ($add).
+  creating $macc model for $flatten\inv.$sub$rtl/inventory_manager.v:70$97 ($sub).
+  creating $macc model for $flatten\inv.$sub$rtl/inventory_manager.v:74$99 ($sub).
+  creating $macc model for $flatten\inv.$sub$rtl/inventory_manager.v:78$101 ($sub).
+  creating $macc model for $flatten\inv.$sub$rtl/inventory_manager.v:82$103 ($sub).
+  creating $macc model for $flatten\inv.$sub$rtl/inventory_manager.v:66$95 ($sub).
+  creating $macc model for $flatten\sync_refill.$add$rtl/input_conditioner.v:48$110 ($add).
+  creating $macc model for $flatten\sync_cancel.$add$rtl/input_conditioner.v:48$110 ($add).
+  creating $macc model for $sub$rtl/vending_machine_top.v:330$60 ($sub).
+  creating $macc model for $add$rtl/vending_machine_top.v:296$57 ($add).
+  creating $macc model for $add$rtl/vending_machine_top.v:294$52 ($add).
+  creating $macc model for $sub$rtl/vending_machine_top.v:215$41 ($sub).
+  creating $macc model for $add$rtl/vending_machine_top.v:151$40 ($add).
+  creating $alu model for $macc $add$rtl/vending_machine_top.v:151$40.
+  creating $alu model for $macc $sub$rtl/vending_machine_top.v:215$41.
+  creating $alu model for $macc $add$rtl/vending_machine_top.v:294$52.
+  creating $alu model for $macc $add$rtl/vending_machine_top.v:296$57.
+  creating $alu model for $macc $sub$rtl/vending_machine_top.v:330$60.
+  creating $alu model for $macc $flatten\sync_cancel.$add$rtl/input_conditioner.v:48$110.
+  creating $alu model for $macc $flatten\sync_refill.$add$rtl/input_conditioner.v:48$110.
+  creating $alu model for $macc $flatten\inv.$sub$rtl/inventory_manager.v:66$95.
+  creating $alu model for $macc $flatten\inv.$sub$rtl/inventory_manager.v:82$103.
+  creating $alu model for $macc $flatten\inv.$sub$rtl/inventory_manager.v:78$101.
+  creating $alu model for $macc $flatten\inv.$sub$rtl/inventory_manager.v:74$99.
+  creating $alu model for $macc $flatten\inv.$sub$rtl/inventory_manager.v:70$97.
+  creating $alu model for $macc $flatten\sync_coin5.$add$rtl/input_conditioner.v:48$110.
+  creating $alu model for $macc $flatten\sync_coin10.$add$rtl/input_conditioner.v:48$110.
+  creating $alu model for $macc $flatten\sync_coin20.$add$rtl/input_conditioner.v:48$110.
+  creating $alu model for $flatten\sync_coin20.$ge$rtl/input_conditioner.v:43$109 ($ge): new $alu
+  creating $alu model for $flatten\sync_coin10.$ge$rtl/input_conditioner.v:43$109 ($ge): new $alu
+  creating $alu model for $flatten\sync_coin5.$ge$rtl/input_conditioner.v:43$109 ($ge): new $alu
+  creating $alu model for $flatten\sync_refill.$ge$rtl/input_conditioner.v:43$109 ($ge): new $alu
+  creating $alu model for $flatten\sync_cancel.$ge$rtl/input_conditioner.v:43$109 ($ge): new $alu
+  creating $alu model for $lt$rtl/vending_machine_top.v:413$84 ($lt): merged with $sub$rtl/vending_machine_top.v:330$60.
+  creating $alu model for $ge$rtl/vending_machine_top.v:403$82 ($ge): new $alu
+  creating $alu model for $gt$rtl/vending_machine_top.v:329$59 ($gt): merged with $sub$rtl/vending_machine_top.v:330$60.
+  creating $alu model for $gt$rtl/vending_machine_top.v:215$42 ($gt): new $alu
+  creating $alu model for $ge$rtl/vending_machine_top.v:147$39 ($ge): new $alu
+  creating $alu cell for $ge$rtl/vending_machine_top.v:147$39: $auto$alumacc.cc:512:replace_alu$815
+  creating $alu cell for $gt$rtl/vending_machine_top.v:215$42: $auto$alumacc.cc:512:replace_alu$828
+  creating $alu cell for $ge$rtl/vending_machine_top.v:403$82: $auto$alumacc.cc:512:replace_alu$839
+  creating $alu cell for $flatten\sync_cancel.$ge$rtl/input_conditioner.v:43$109: $auto$alumacc.cc:512:replace_alu$852
+  creating $alu cell for $flatten\sync_refill.$ge$rtl/input_conditioner.v:43$109: $auto$alumacc.cc:512:replace_alu$865
+  creating $alu cell for $flatten\sync_coin5.$ge$rtl/input_conditioner.v:43$109: $auto$alumacc.cc:512:replace_alu$878
+  creating $alu cell for $flatten\sync_coin10.$ge$rtl/input_conditioner.v:43$109: $auto$alumacc.cc:512:replace_alu$891
+  creating $alu cell for $flatten\sync_coin20.$ge$rtl/input_conditioner.v:43$109: $auto$alumacc.cc:512:replace_alu$904
+  creating $alu cell for $flatten\sync_coin20.$add$rtl/input_conditioner.v:48$110: $auto$alumacc.cc:512:replace_alu$917
+  creating $alu cell for $flatten\sync_coin10.$add$rtl/input_conditioner.v:48$110: $auto$alumacc.cc:512:replace_alu$920
+  creating $alu cell for $flatten\sync_coin5.$add$rtl/input_conditioner.v:48$110: $auto$alumacc.cc:512:replace_alu$923
+  creating $alu cell for $flatten\inv.$sub$rtl/inventory_manager.v:70$97: $auto$alumacc.cc:512:replace_alu$926
+  creating $alu cell for $flatten\inv.$sub$rtl/inventory_manager.v:74$99: $auto$alumacc.cc:512:replace_alu$929
+  creating $alu cell for $flatten\inv.$sub$rtl/inventory_manager.v:78$101: $auto$alumacc.cc:512:replace_alu$932
+  creating $alu cell for $flatten\inv.$sub$rtl/inventory_manager.v:82$103: $auto$alumacc.cc:512:replace_alu$935
+  creating $alu cell for $flatten\inv.$sub$rtl/inventory_manager.v:66$95: $auto$alumacc.cc:512:replace_alu$938
+  creating $alu cell for $flatten\sync_refill.$add$rtl/input_conditioner.v:48$110: $auto$alumacc.cc:512:replace_alu$941
+  creating $alu cell for $flatten\sync_cancel.$add$rtl/input_conditioner.v:48$110: $auto$alumacc.cc:512:replace_alu$944
+  creating $alu cell for $sub$rtl/vending_machine_top.v:330$60, $lt$rtl/vending_machine_top.v:413$84, $gt$rtl/vending_machine_top.v:329$59: $auto$alumacc.cc:512:replace_alu$947
+  creating $alu cell for $add$rtl/vending_machine_top.v:296$57: $auto$alumacc.cc:512:replace_alu$958
+  creating $alu cell for $add$rtl/vending_machine_top.v:294$52: $auto$alumacc.cc:512:replace_alu$961
+  creating $alu cell for $sub$rtl/vending_machine_top.v:215$41: $auto$alumacc.cc:512:replace_alu$964
+  creating $alu cell for $add$rtl/vending_machine_top.v:151$40: $auto$alumacc.cc:512:replace_alu$967
+  created 23 $alu and 0 $macc cells.
+
+6.15. Executing SHARE pass (SAT-based resource sharing).
+
+6.16. Executing OPT pass (performing simple optimizations).
+
+6.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+<suppressed ~3 debug messages>
+
+6.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 323 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Removed a total of 0 cells.
+
+6.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~110 debug messages>
+
+6.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+Performed a total of 0 changes.
+
+6.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 323 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Removed a total of 0 cells.
+
+6.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Removed 1 unused cells and 11 unused wires.
+<suppressed ~2 debug messages>
+
+6.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+6.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~110 debug messages>
+
+6.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+Performed a total of 0 changes.
+
+6.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 322 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Removed a total of 0 cells.
+
+6.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+
+6.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+6.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6.17. Executing MEMORY pass.
+
+6.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+
+6.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+
+6.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+
+6.19. Executing OPT pass (performing simple optimizations).
+
+6.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+<suppressed ~39 debug messages>
+
+6.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 296 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 295 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+6.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Removed 0 unused cells and 31 unused wires.
+<suppressed ~1 debug messages>
+
+6.19.5. Finished fast OPT passes.
+
+6.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6.21. Executing OPT pass (performing simple optimizations).
+
+6.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+6.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 295 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Removed a total of 0 cells.
+
+6.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~70 debug messages>
+
+6.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+    Consolidated identical input bits for $mux cell $procmux$418:
+      Old ports: A=8'00000000, B={ 2'00 \selected_price }, Y=$0\selected_price_reg[7:0]
+      New ports: A=6'000000, B=\selected_price, Y=$0\selected_price_reg[7:0] [5:0]
+      New connections: $0\selected_price_reg[7:0] [7:6] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\coins.$ternary$rtl/coin_handler.v:25$14:
+      Old ports: A=5'00000, B=5'10100, Y=$auto$wreduce.cc:514:run$802 [4:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$802 [2]
+      New connections: { $auto$wreduce.cc:514:run$802 [4:3] $auto$wreduce.cc:514:run$802 [1:0] } = { $auto$wreduce.cc:514:run$802 [2] 3'000 }
+    Consolidated identical input bits for $mux cell $flatten\coins.$ternary$rtl/coin_handler.v:24$15:
+      Old ports: A={ 3'000 $auto$wreduce.cc:514:run$802 [4:0] }, B=8'00001010, Y=$flatten\coins.$ternary$rtl/coin_handler.v:24$15_Y
+      New ports: A=$auto$wreduce.cc:514:run$802 [4:0], B=5'01010, Y=$flatten\coins.$ternary$rtl/coin_handler.v:24$15_Y [4:0]
+      New connections: $flatten\coins.$ternary$rtl/coin_handler.v:24$15_Y [7:5] = 3'000
+    Consolidated identical input bits for $mux cell $procmux$245:
+      Old ports: A=4'0111, B=4'0010, Y=$6\next_state[3:0]
+      New ports: A=1'1, B=1'0, Y=$6\next_state[3:0] [0]
+      New connections: $6\next_state[3:0] [3:1] = { 1'0 $6\next_state[3:0] [0] 1'1 }
+    Consolidated identical input bits for $mux cell $procmux$145:
+      Old ports: A=4'0111, B=4'0011, Y=$11\next_state[3:0]
+      New ports: A=1'1, B=1'0, Y=$11\next_state[3:0] [2]
+      New connections: { $11\next_state[3:0] [3] $11\next_state[3:0] [1:0] } = 3'011
+    Consolidated identical input bits for $mux cell $ternary$rtl/vending_machine_top.v:413$85:
+      Old ports: A=3'001, B=3'101, Y=$auto$wreduce.cc:514:run$803 [2:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$803 [2]
+      New connections: $auto$wreduce.cc:514:run$803 [1:0] = 2'01
+    Consolidated identical input bits for $mux cell $ternary$rtl/vending_machine_top.v:408$83:
+      Old ports: A=4'0100, B=4'1000, Y=$ternary$rtl/vending_machine_top.v:408$83_Y
+      New ports: A=2'01, B=2'10, Y=$ternary$rtl/vending_machine_top.v:408$83_Y [3:2]
+      New connections: $ternary$rtl/vending_machine_top.v:408$83_Y [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $ternary$rtl/vending_machine_top.v:396$78:
+      Old ports: A=3'000, B=3'111, Y=$auto$wreduce.cc:514:run$804 [2:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$804 [0]
+      New connections: $auto$wreduce.cc:514:run$804 [2:1] = { $auto$wreduce.cc:514:run$804 [0] $auto$wreduce.cc:514:run$804 [0] }
+  Optimizing cells in module \vending_machine_top.
+    Consolidated identical input bits for $mux cell $procmux$271:
+      Old ports: A=$6\next_state[3:0], B=4'0100, Y=$5\next_state[3:0]
+      New ports: A={ $6\next_state[3:0] [0] 1'1 $6\next_state[3:0] [0] }, B=3'100, Y=$5\next_state[3:0] [2:0]
+      New connections: $5\next_state[3:0] [3] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\coins.$ternary$rtl/coin_handler.v:24$15:
+      Old ports: A=$auto$wreduce.cc:514:run$802 [4:0], B=5'01010, Y=$flatten\coins.$ternary$rtl/coin_handler.v:24$15_Y [4:0]
+      New ports: A={ $auto$wreduce.cc:514:run$802 [2] 1'0 }, B=2'01, Y=$flatten\coins.$ternary$rtl/coin_handler.v:24$15_Y [2:1]
+      New connections: { $flatten\coins.$ternary$rtl/coin_handler.v:24$15_Y [4:3] $flatten\coins.$ternary$rtl/coin_handler.v:24$15_Y [0] } = { $flatten\coins.$ternary$rtl/coin_handler.v:24$15_Y [2:1] 1'0 }
+    Consolidated identical input bits for $mux cell $flatten\coins.$ternary$rtl/coin_handler.v:23$16:
+      Old ports: A=$flatten\coins.$ternary$rtl/coin_handler.v:24$15_Y, B=8'00000101, Y=\coin_value
+      New ports: A=$flatten\coins.$ternary$rtl/coin_handler.v:24$15_Y [4:0], B=5'00101, Y=\coin_value [4:0]
+      New connections: \coin_value [7:5] = 3'000
+    Consolidated identical input bits for $mux cell $procmux$167:
+      Old ports: A=$11\next_state[3:0], B=4'1001, Y=$10\next_state[3:0]
+      New ports: A={ 1'0 $11\next_state[3:0] [2] 1'1 }, B=3'100, Y=$10\next_state[3:0] [3:1]
+      New connections: $10\next_state[3:0] [0] = 1'1
+  Optimizing cells in module \vending_machine_top.
+    Consolidated identical input bits for $mux cell $flatten\coins.$ternary$rtl/coin_handler.v:23$16:
+      Old ports: A=$flatten\coins.$ternary$rtl/coin_handler.v:24$15_Y [4:0], B=5'00101, Y=\coin_value [4:0]
+      New ports: A={ $flatten\coins.$ternary$rtl/coin_handler.v:24$15_Y [2] $flatten\coins.$ternary$rtl/coin_handler.v:24$15_Y [2:1] 1'0 }, B=4'0101, Y={ \coin_value [4] \coin_value [2:0] }
+      New connections: \coin_value [3] = \coin_value [1]
+    Consolidated identical input bits for $mux cell $procmux$186:
+      Old ports: A=$10\next_state[3:0], B=4'0111, Y=$9\next_state[3:0]
+      New ports: A=$10\next_state[3:0] [3:1], B=3'011, Y=$9\next_state[3:0] [3:1]
+      New connections: $9\next_state[3:0] [0] = 1'1
+  Optimizing cells in module \vending_machine_top.
+Performed a total of 14 changes.
+
+6.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 295 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Removed a total of 0 cells.
+
+6.21.6. Executing OPT_SHARE pass.
+
+6.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+
+6.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+<suppressed ~18 debug messages>
+
+6.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~62 debug messages>
+
+6.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+Performed a total of 0 changes.
+
+6.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 292 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Removed a total of 0 cells.
+
+6.21.14. Executing OPT_SHARE pass.
+
+6.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$755 ($adffe) from module vending_machine_top.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$755 ($adffe) from module vending_machine_top.
+
+6.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+6.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+6.21.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vending_machine_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~62 debug messages>
+
+6.21.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vending_machine_top.
+Performed a total of 0 changes.
+
+6.21.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 292 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Removed a total of 0 cells.
+
+6.21.22. Executing OPT_SHARE pass.
+
+6.21.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+
+6.21.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+6.21.26. Finished fast OPT passes. (There is nothing left to do.)
+
+6.22. Executing TECHMAP pass (map to technology primitives).
+
+6.22.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+6.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $adffe.
+Using template $paramod$00298f3f8094950cb9a5ff2fda48d0d8bde8806c\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$65af072f6065f0ed27ad80c8089003dcba6e1c40\_90_alu for cells of type $alu.
+Using template $paramod$e5963a7d05b18ee3e122c27e3d1c1120f66e5bb1\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2201 debug messages>
+
+6.23. Executing OPT pass (performing simple optimizations).
+
+6.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+<suppressed ~1839 debug messages>
+
+6.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 2055 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 1865 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 1833 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+<suppressed ~666 debug messages>
+Removed a total of 222 cells.
+
+6.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Removed 243 unused cells and 1605 unused wires.
+<suppressed ~244 debug messages>
+
+6.23.5. Finished fast OPT passes.
+
+6.24. Executing ABC pass (technology mapping using ABC).
+
+6.24.1. Extracting gate netlist of module `\vending_machine_top' to `<abc-temp-dir>/input.blif'..
+
+6.24.1.1. Executed ABC.
+Extracted 1403 gates and 1557 wires to a netlist network with 152 inputs and 161 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.24.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      201
+ABC RESULTS:            ANDNOT cells:       60
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:      116
+ABC RESULTS:               NOR cells:       45
+ABC RESULTS:               NOT cells:        6
+ABC RESULTS:                OR cells:       64
+ABC RESULTS:             ORNOT cells:       20
+ABC RESULTS:              XNOR cells:       28
+ABC RESULTS:               XOR cells:       22
+ABC RESULTS:              ZERO cells:       36
+ABC RESULTS:        internal signals:     1244
+ABC RESULTS:           input signals:      152
+ABC RESULTS:          output signals:      161
+Removing temp directory.
+Removing global temp directory.
+
+6.25. Executing OPT pass (performing simple optimizations).
+
+6.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+
+6.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 751 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 716 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 699 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Computing hashes of 694 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+<suppressed ~171 debug messages>
+Removed a total of 57 cells.
+
+6.25.3. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$2386 ($_DFF_PP0_) from module vending_machine_top.
+
+6.25.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Removed 0 unused cells and 972 unused wires.
+<suppressed ~10 debug messages>
+
+6.25.5. Rerunning OPT passes. (Removed registers in this run.)
+
+6.25.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine_top.
+<suppressed ~1 debug messages>
+
+6.25.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vending_machine_top'.
+Computing hashes of 692 cells of `\vending_machine_top'.
+Finding duplicate cells in `\vending_machine_top'.
+Removed a total of 0 cells.
+
+6.25.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.25.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vending_machine_top..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+6.25.10. Finished fast OPT passes.
+
+6.26. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `vending_machine_top'. Setting top module to vending_machine_top.
+
+6.26.1. Analyzing design hierarchy..
+Top module:  \vending_machine_top
+
+6.26.2. Analyzing design hierarchy..
+Top module:  \vending_machine_top
+Removed 0 unused modules.
+
+6.27. Printing statistics.
+
+=== vending_machine_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      593 wires
+      842 wire bits
+      111 public wires
+      297 public wire bits
+       24 ports
+       60 port bits
+      692 cells
+       60   $_ANDNOT_
+      195   $_AND_
+       85   $_DFFE_PP0P_
+       10   $_DFFE_PP1P_
+       48   $_DFF_PP0_
+        2   $_MUX_
+      116   $_NAND_
+       28   $_NOR_
+        6   $_NOT_
+       20   $_ORNOT_
+       64   $_OR_
+       28   $_XNOR_
+       22   $_XOR_
+        8   $scopeinfo
+
+6.28. Executing CHECK pass (checking for obvious problems).
+Checking module vending_machine_top...
+Found and reported 0 problems.
+
+7. Printing statistics.
+
+=== vending_machine_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      593 wires
+      842 wire bits
+      111 public wires
+      297 public wire bits
+       24 ports
+       60 port bits
+      692 cells
+       60   $_ANDNOT_
+      195   $_AND_
+       85   $_DFFE_PP0P_
+       10   $_DFFE_PP1P_
+       48   $_DFF_PP0_
+        2   $_MUX_
+      116   $_NAND_
+       28   $_NOR_
+        6   $_NOT_
+       20   $_ORNOT_
+       64   $_OR_
+       28   $_XNOR_
+       22   $_XOR_
+        8   $scopeinfo
+
+End of script. Logfile hash: e6204b072c, time: 0.39s, user: 0.21s, system: 0.01s, MEM: 33.86 MB peak
+Yosys 0.66 (git sha1 7f8fdfd8d7bc08c749a2a969388d3425d4f369d5, clang++ 14.0.3 -fPIC -O3)
+Time spent: 37% 1x abc (0 sec), 12% 31x opt_expr (0 sec), ...

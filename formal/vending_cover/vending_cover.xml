@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-06-27T19:43:38" hostname="Sanjanas-Macarena.local" package="vending" id="0" name="cover" tests="26" errors="0" failures="0" time="0" skipped="22">
+<properties>
+<property name="os" value="Darwin"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="cover" name="build execution" time="0">
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:447.13-447.38" time="0" type="ASSERT" location="vending_machine_top.v:447.13-447.38" id="_witness_.check_assert_vending_machine_top_v_447_91">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:448.13-448.45" time="0" type="ASSERT" location="vending_machine_top.v:448.13-448.45" id="_witness_.check_assert_vending_machine_top_v_448_93">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:449.13-449.45" time="0" type="ASSERT" location="vending_machine_top.v:449.13-449.45" id="_witness_.check_assert_vending_machine_top_v_449_95">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:450.13-450.45" time="0" type="ASSERT" location="vending_machine_top.v:450.13-450.45" id="_witness_.check_assert_vending_machine_top_v_450_97">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:451.13-451.44" time="0" type="ASSERT" location="vending_machine_top.v:451.13-451.44" id="_witness_.check_assert_vending_machine_top_v_451_99">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:452.13-452.45" time="0" type="ASSERT" location="vending_machine_top.v:452.13-452.45" id="_witness_.check_assert_vending_machine_top_v_452_101">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:455.13-455.54" time="0" type="ASSERT" location="vending_machine_top.v:455.13-455.54" id="_witness_.check_assert_vending_machine_top_v_455_103">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:461.17-461.77" time="0" type="ASSERT" location="vending_machine_top.v:461.17-461.77" id="_witness_.check_assert_vending_machine_top_v_461_106">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:462.47-462.74" time="0" type="ASSERT" location="vending_machine_top.v:462.47-462.74" id="_witness_.check_assert_vending_machine_top_v_462_111">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:463.47-463.74" time="0" type="ASSERT" location="vending_machine_top.v:463.47-463.74" id="_witness_.check_assert_vending_machine_top_v_463_114">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:464.47-464.74" time="0" type="ASSERT" location="vending_machine_top.v:464.47-464.74" id="_witness_.check_assert_vending_machine_top_v_464_117">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:465.47-465.73" time="0" type="ASSERT" location="vending_machine_top.v:465.47-465.73" id="_witness_.check_assert_vending_machine_top_v_465_120">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:466.47-466.74" time="0" type="ASSERT" location="vending_machine_top.v:466.47-466.74" id="_witness_.check_assert_vending_machine_top_v_466_123">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:475.21-475.75" time="0" type="ASSERT" location="vending_machine_top.v:475.21-475.75" id="_witness_.check_assert_vending_machine_top_v_475_127">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:482.17-482.47" time="0" type="ASSERT" location="vending_machine_top.v:482.17-482.47" id="_witness_.check_assert_vending_machine_top_v_482_134">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:486.13-486.60" time="0" type="ASSERT" location="vending_machine_top.v:486.13-486.60" id="_witness_.check_assert_vending_machine_top_v_486_136">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:491.17-491.67" time="0" type="ASSERT" location="vending_machine_top.v:491.17-491.67" id="_witness_.check_assert_vending_machine_top_v_491_141">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:495.55-495.89" time="0" type="ASSERT" location="vending_machine_top.v:495.55-495.89" id="_witness_.check_assert_vending_machine_top_v_495_145">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:496.55-496.89" time="0" type="ASSERT" location="vending_machine_top.v:496.55-496.89" id="_witness_.check_assert_vending_machine_top_v_496_148">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:497.55-497.89" time="0" type="ASSERT" location="vending_machine_top.v:497.55-497.89" id="_witness_.check_assert_vending_machine_top_v_497_151">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:498.55-498.89" time="0" type="ASSERT" location="vending_machine_top.v:498.55-498.89" id="_witness_.check_assert_vending_machine_top_v_498_154">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in vending_machine_top at vending_machine_top.v:499.55-499.89" time="0" type="ASSERT" location="vending_machine_top.v:499.55-499.89" id="_witness_.check_assert_vending_machine_top_v_499_157">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property COVER in vending_machine_top at vending_machine_top.v:507.13-507.34" time="0" type="COVER" location="vending_machine_top.v:507.13-507.34" id="_witness_.check_cover_vending_machine_top_v_507_159" tracefile="engine_0/trace0.vcd">
+</testcase>
+<testcase classname="cover" name="Property COVER in vending_machine_top at vending_machine_top.v:508.13-508.32" time="0" type="COVER" location="vending_machine_top.v:508.13-508.32" id="_witness_.check_cover_vending_machine_top_v_508_160" tracefile="engine_0/trace1.vcd">
+</testcase>
+<testcase classname="cover" name="Property COVER in vending_machine_top at vending_machine_top.v:509.13-509.32" time="0" type="COVER" location="vending_machine_top.v:509.13-509.32" id="_witness_.check_cover_vending_machine_top_v_509_161" tracefile="engine_0/trace2.vcd">
+</testcase>
+<testcase classname="cover" name="Property COVER in vending_machine_top at vending_machine_top.v:510.13-510.60" time="0" type="COVER" location="vending_machine_top.v:510.13-510.60" id="_witness_.check_cover_vending_machine_top_v_510_162" tracefile="engine_0/trace3.vcd">
+</testcase>
+<system-out>SBY 19:43:38 [vending_cover] Removing directory '<project-root>/formal/vending_cover'.
+SBY 19:43:38 [vending_cover] Copy '<project-root>/formal/../rtl/input_conditioner.v' to '<project-root>/formal/vending_cover/src/input_conditioner.v'.
+SBY 19:43:38 [vending_cover] Copy '<project-root>/formal/../rtl/coin_handler.v' to '<project-root>/formal/vending_cover/src/coin_handler.v'.
+SBY 19:43:38 [vending_cover] Copy '<project-root>/formal/../rtl/product_controller.v' to '<project-root>/formal/vending_cover/src/product_controller.v'.
+SBY 19:43:38 [vending_cover] Copy '<project-root>/formal/../rtl/inventory_manager.v' to '<project-root>/formal/vending_cover/src/inventory_manager.v'.
+SBY 19:43:38 [vending_cover] Copy '<project-root>/formal/../rtl/vending_machine_top.v' to '<project-root>/formal/vending_cover/src/vending_machine_top.v'.
+SBY 19:43:38 [vending_cover] engine_0: smtbmc yices
+SBY 19:43:38 [vending_cover] base: starting process &quot;cd vending_cover/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 19:43:38 [vending_cover] base: finished (returncode=0)
+SBY 19:43:38 [vending_cover] prep: starting process &quot;cd vending_cover/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 19:43:38 [vending_cover] prep: finished (returncode=0)
+SBY 19:43:38 [vending_cover] smt2: starting process &quot;cd vending_cover/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 19:43:38 [vending_cover] smt2: finished (returncode=0)
+SBY 19:43:38 [vending_cover] engine_0: starting process &quot;cd vending_cover; yosys-smtbmc -s yices --presat --unroll -c --noprogress -t 80  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2&quot;
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Solver: yices
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Reached cover statement in step 1 at vending_machine_top: vending_machine_top.v:507.13-507.34 (_witness_.check_cover_vending_machine_top_v_507_159)
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Reached cover statement in step 1 at vending_machine_top: vending_machine_top.v:508.13-508.32 (_witness_.check_cover_vending_machine_top_v_508_160)
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Reached cover statement in step 1 at vending_machine_top: vending_machine_top.v:509.13-509.32 (_witness_.check_cover_vending_machine_top_v_509_161)
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Reached cover statement in step 1 at vending_machine_top: vending_machine_top.v:510.13-510.60 (_witness_.check_cover_vending_machine_top_v_510_162)
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace3.vcd
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace3.smtc
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY 19:43:38 [vending_cover] engine_0: ##   0:00:00  Status: passed
+SBY 19:43:38 [vending_cover] engine_0: finished (returncode=0)
+SBY 19:43:38 [vending_cover] engine_0: Status returned by engine: pass
+SBY 19:43:38 [vending_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:43:38 [vending_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:43:38 [vending_cover] summary: engine_0 (smtbmc yices) returned pass
+SBY 19:43:38 [vending_cover] summary: cover trace: vending_cover/engine_0/trace0.vcd
+SBY 19:43:38 [vending_cover] summary:   reached cover statement vending_machine_top._witness_.check_cover_vending_machine_top_v_507_159 at vending_machine_top.v:507.13-507.34 step 1
+SBY 19:43:38 [vending_cover] summary: cover trace: vending_cover/engine_0/trace1.vcd
+SBY 19:43:38 [vending_cover] summary:   reached cover statement vending_machine_top._witness_.check_cover_vending_machine_top_v_508_160 at vending_machine_top.v:508.13-508.32 step 1
+SBY 19:43:38 [vending_cover] summary: cover trace: vending_cover/engine_0/trace2.vcd
+SBY 19:43:38 [vending_cover] summary:   reached cover statement vending_machine_top._witness_.check_cover_vending_machine_top_v_509_161 at vending_machine_top.v:509.13-509.32 step 1
+SBY 19:43:38 [vending_cover] summary: cover trace: vending_cover/engine_0/trace3.vcd
+SBY 19:43:38 [vending_cover] summary:   reached cover statement vending_machine_top._witness_.check_cover_vending_machine_top_v_510_162 at vending_machine_top.v:510.13-510.60 step 1
+SBY 19:43:38 [vending_cover] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

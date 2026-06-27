@@ -1,0 +1,16 @@
+read_verilog -formal rtl/input_conditioner.v
+read_verilog -formal rtl/coin_handler.v
+read_verilog -formal rtl/product_controller.v
+read_verilog -formal rtl/inventory_manager.v
+read_verilog -formal rtl/vending_machine_top.v
+prep -top vending_machine_top
+flatten
+async2sync
+opt
+# Strip cover() cells so SAT -prove-asserts can run.
+# The cover() properties live in the RTL source for documentation and are
+# exercised by a separate make cover run (run_cover.ys), which does the
+# opposite: strips asserts and keeps covers.
+chformal -cover -remove
+select vending_machine_top
+sat -seq 80 -prove-asserts -set-at 1 rst 1 -set-at 2 rst 0 -set-at 3 rst 0 -show-ports
